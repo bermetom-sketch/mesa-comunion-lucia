@@ -33,8 +33,17 @@ const OFFICIAL_RENDERS = [
     src: 'assets/mesa-recreacion-v3.jpg',
     label: 'Recreación 3 (Reajuste izq.)',
     subtitle: 'Botellitas de pociones junto al caldero y mini calderos delante · Hueco centro-izq. libre',
-    createdAt: '12/12 · Oficial',
+    createdAt: '12/12 · v3',
     itemCount: 10,
+    isOfficial: true
+  },
+  {
+    id: 'official_v4',
+    src: 'assets/mesa-recreacion-v4.jpg',
+    label: 'Recreación 4 (12 elem.)',
+    subtitle: 'Hedwig centro-izq., Cofre de Gringotts con monedas y Donetes Mandrágora en centro-frente',
+    createdAt: '12/12 · Oficial',
+    itemCount: 12,
     isOfficial: true
   }
 ];
@@ -228,7 +237,7 @@ const PhotoStore = (() => {
 
 const DEFAULT_STATE = {
   v: 3,
-  updatedTs: 1797111451790,
+  updatedTs: 1797112569377,
   lastAuthor: 'Tamara',
   activeRole: 'Tamara',
   activeTab: 'designer',
@@ -260,7 +269,7 @@ const DEFAULT_STATE = {
       name: 'Búho blanco (Hedwig) sobre libros antiguos',
       description: 'Pila de libros vintage oscuros con un búho blanco decorativo posado encima y detalles dorados',
       icon: '🦉',
-      xCm: 114, yCm: 48, widthCm: 30, depthCm: 26, heightLevel: 'medio', qty: 1, price: 10,
+      xCm: 74, yCm: 29, widthCm: 30, depthCm: 26, heightLevel: 'medio', qty: 1, price: 10,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
     {
@@ -284,7 +293,7 @@ const DEFAULT_STATE = {
       name: 'Expositor con cando canes y palitos de pica pica',
       description: 'Tarro de plástico transparente de dos alturas. Con candy canes en el primer piso y palitos de pica pica en el centro. Tiene un logo de honeydukes',
       icon: '🧁',
-      xCm: 198, yCm: 50, widthCm: 25, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      xCm: 202, yCm: 52, widthCm: 25, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
     {
@@ -317,6 +326,22 @@ const DEFAULT_STATE = {
       description: 'Cesta de mimbre alargada y bajita con Ferrero rochers con alas de cartulina imitando la snich dorada ( unos 20)',
       icon: '🍫',
       xCm: 152, yCm: 79, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797112065341_572',
+      name: 'Cofre de gringotts',
+      description: 'Cofre medio abierto de madera con monedas de chocolate. Monedas dentro del cofre y saliendo de el.',
+      icon: '🍫',
+      xCm: 68, yCm: 79, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797112474687_361',
+      name: 'Donetes mandragora',
+      description: 'Donetes de chocolate negro embolsado individualmente. Cada uno pinchado con una madrastra de cartulina con palillo. Ponlos en una bandeja de mimbre alargada.',
+      icon: '🍰',
+      xCm: 110, yCm: 79, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     }
   ],
@@ -580,23 +605,45 @@ function scheduleCloudPush() {
   }, 450);
 }
 
+async function extractCloudPayloadFromNtfyEvent(evt) {
+  if (!evt || evt.event !== 'message') return null;
+  if (evt.attachment && evt.attachment.url) {
+    const attRes = await fetch(evt.attachment.url, { cache: 'no-store' });
+    if (!attRes.ok) return null;
+    return await attRes.json();
+  }
+  if (evt.message && evt.message.trim().startsWith('{')) {
+    return JSON.parse(evt.message);
+  }
+  return null;
+}
+
 async function pullCloudHistory(silent = true) {
   try {
     if (!silent) setSyncBadge('syncing', 'Sincronizando...');
     const res = await fetch(`${NTFY_URL}/json?poll=1&since=all&_t=${Date.now()}`, { cache: 'no-store' });
     if (res.ok) {
       const lines = (await res.text()).trim().split('\n');
-      let changed = false;
+      const events = [];
       lines.forEach((line) => {
         if (!line.trim()) return;
         try {
           const evt = JSON.parse(line);
-          if (evt && evt.event === 'message' && evt.message) {
-            const parsed = JSON.parse(evt.message);
-            if (mergeIncomingCloud(parsed)) changed = true;
-          }
+          if (evt && evt.event === 'message') events.push(evt);
         } catch (_) {}
       });
+      events.sort((a, b) => (b.time || 0) - (a.time || 0));
+
+      let changed = false;
+      for (const evt of events) {
+        try {
+          const parsed = await extractCloudPayloadFromNtfyEvent(evt);
+          if (parsed && parsed.v === 3) {
+            if (mergeIncomingCloud(parsed)) changed = true;
+            break;
+          }
+        } catch (_) {}
+      }
       if (changed) {
         renderAll();
         if (!silent) showToast(`Sincronizado con lo último de ${state.lastAuthor}`);
@@ -614,13 +661,13 @@ function initCloudStream() {
   if (liveEventSource || typeof EventSource === 'undefined') return;
   try {
     liveEventSource = new EventSource(`${NTFY_URL}/sse`);
-    liveEventSource.onmessage = (e) => {
+    liveEventSource.onmessage = async (e) => {
       try {
         const evt = JSON.parse(e.data);
-        if (!evt || evt.event !== 'message' || !evt.message) return;
-        if (evt.message === lastPushedSig) return;
-        const parsed = JSON.parse(evt.message);
-        if (mergeIncomingCloud(parsed)) {
+        if (!evt || evt.event !== 'message') return;
+        if (evt.message && evt.message === lastPushedSig) return;
+        const parsed = await extractCloudPayloadFromNtfyEvent(evt);
+        if (parsed && mergeIncomingCloud(parsed)) {
           renderAll();
           setSyncBadge('ok', `Act. ${parsed.by || 'nube'}`);
           showToast(`Actualizado en vivo por ${parsed.by || 'la otra persona'}`);
