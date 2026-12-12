@@ -24,6 +24,15 @@ const OFFICIAL_RENDERS = [
     src: 'assets/mesa-recreacion-v2.jpg',
     label: 'Recreación 2 (10 elem.)',
     subtitle: '+ Caldero en caja madera, 12 mini calderos, Libro Monstruoso, brochetas Hogwarts y cesta Snitches',
+    createdAt: '12/12 · v2',
+    itemCount: 10,
+    isOfficial: true
+  },
+  {
+    id: 'official_v3',
+    src: 'assets/mesa-recreacion-v3.jpg',
+    label: 'Recreación 3 (Reajuste izq.)',
+    subtitle: 'Botellitas de pociones junto al caldero y mini calderos delante · Hueco centro-izq. libre',
     createdAt: '12/12 · Oficial',
     itemCount: 10,
     isOfficial: true
@@ -219,7 +228,7 @@ const PhotoStore = (() => {
 
 const DEFAULT_STATE = {
   v: 3,
-  updatedTs: 1797111179891,
+  updatedTs: 1797111451790,
   lastAuthor: 'Tamara',
   activeRole: 'Tamara',
   activeTab: 'designer',
@@ -243,7 +252,7 @@ const DEFAULT_STATE = {
       name: 'Botellitas / Cantimploras de pociones',
       description: 'Fila de botellitas transparentes con bebidas de colores (dorado, rojo, azul) y etiquetas estilo botica mágica en la parte delantera',
       icon: '🧪',
-      xCm: 56, yCm: 46, widthCm: 44, depthCm: 18, heightLevel: 'bajo', qty: 12, price: 15,
+      xCm: 27, yCm: 36, widthCm: 44, depthCm: 18, heightLevel: 'bajo', qty: 12, price: 15,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
     {
@@ -283,7 +292,7 @@ const DEFAULT_STATE = {
       name: 'Calderos pequeños',
       description: '12 calderos pequeños con gominolas en forma de gusanos de colores dentro ( en bolsas transparentes cada 3 o 4 gusanos)',
       icon: '🧪',
-      xCm: 19, yCm: 45, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      xCm: 19, yCm: 53, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
     {
