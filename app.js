@@ -9,6 +9,17 @@ const TABLE_DEPTH_CM = 100;
 const ARCH_LEFT_CM = 42;
 const ARCH_RIGHT_CM = 178;
 const BASE_IMAGE_PATH = 'assets/mesa-base.jpg';
+const OFFICIAL_RENDERS = [
+  {
+    id: 'official_v1',
+    src: 'assets/mesa-recreacion-v1.jpg',
+    label: 'Recreación 1 (6 elem.)',
+    subtitle: 'Caldero con humo, 12 pociones, Hedwig en libros, grajeas 3 pisos, tarro Honeydukes y ranas',
+    createdAt: '12/12 · Oficial',
+    itemCount: 6,
+    isOfficial: true
+  }
+];
 
 const STORAGE_KEY = 'mesa_comunion_lucia_estudio_v3';
 const API_KEY_STORAGE = 'hp_comunion_lucia_gemini_api_key';
@@ -199,7 +210,7 @@ const PhotoStore = (() => {
 
 const DEFAULT_STATE = {
   v: 3,
-  updatedTs: 0,
+  updatedTs: 1797107501708,
   lastAuthor: 'Tamara',
   activeRole: 'Tamara',
   activeTab: 'designer',
@@ -209,7 +220,56 @@ const DEFAULT_STATE = {
     'base-camino': false,
     'base-arco': false
   },
-  items: [],
+  items: [
+    {
+      id: 'item_1797106735681_321',
+      name: 'Cajitas de Ranas de Chocolate',
+      description: 'Pequeñas cajas pentagonales burdeos y oro apiladas en el borde delantero listas para coger',
+      icon: '🎁',
+      xCm: 198, yCm: 79, widthCm: 30, depthCm: 20, heightLevel: 'bajo', qty: 15, price: 9,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797106789814_545',
+      name: 'Botellitas / Cantimploras de pociones',
+      description: 'Fila de botellitas transparentes con bebidas de colores (dorado, rojo, azul) y etiquetas estilo botica mágica en la parte delantera',
+      icon: '🧪',
+      xCm: 37, yCm: 49, widthCm: 44, depthCm: 18, heightLevel: 'bajo', qty: 12, price: 15,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797106811745_260',
+      name: 'Búho blanco (Hedwig) sobre libros antiguos',
+      description: 'Pila de libros vintage oscuros con un búho blanco decorativo posado encima y detalles dorados',
+      icon: '🦉',
+      xCm: 114, yCm: 48, widthCm: 30, depthCm: 26, heightLevel: 'medio', qty: 1, price: 10,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797107194075_137',
+      name: 'Caldero pociones',
+      description: 'Negro con humo blanco',
+      icon: '🧪',
+      xCm: 21, yCm: 18, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797107349400_590',
+      name: 'Expositor con cajas de grajeas de todos los sabores',
+      description: 'Expositor negro en modo escalera de tres pisos con cajas de grajeas de todos los sabores ( unas 20)',
+      icon: '🍬',
+      xCm: 198, yCm: 26, widthCm: 30, depthCm: 20, heightLevel: 'medio', qty: 1, price: 0,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797107501707_814',
+      name: 'Expositor con cando canes y palitos de pica pica',
+      description: 'Tarro de plástico transparente de dos alturas. Con candy canes en el primer piso y palitos de pica pica en el centro. Tiene un logo de honeydukes',
+      icon: '🧁',
+      xCm: 198, yCm: 50, widthCm: 25, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    }
+  ],
   notes: [],
   renderMeta: [
     {
@@ -222,11 +282,15 @@ const DEFAULT_STATE = {
       isBase: true
     }
   ],
-  activeRenderId: 'base'
+  activeRenderId: OFFICIAL_RENDERS.length ? OFFICIAL_RENDERS[OFFICIAL_RENDERS.length - 1].id : 'base',
+  lastSeenOfficialRenderId: ''
 };
 
 let state = loadState();
-let renderPhotosMap = { base: BASE_IMAGE_PATH };
+let renderPhotosMap = Object.assign(
+  { base: BASE_IMAGE_PATH },
+  Object.fromEntries(OFFICIAL_RENDERS.map((r) => [r.id, r.src]))
+);
 let selectedItemId = null;
 let editingItemId = null;
 let selectedIcon = ICON_OPTIONS[0];
@@ -253,15 +317,34 @@ function loadState() {
   } catch (err) {
     console.warn('Error cargando estado local:', err);
   }
-  return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  const fresh = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  fresh.renderMeta = ensureBaseRenderMeta(fresh.renderMeta);
+  return fresh;
 }
 
 function ensureBaseRenderMeta(list) {
-  const arr = Array.isArray(list) ? list.filter(Boolean) : [];
-  if (!arr.some((r) => r.id === 'base')) {
-    arr.unshift(JSON.parse(JSON.stringify(DEFAULT_STATE.renderMeta[0])));
-  }
-  return arr;
+  const existingMap = new Map();
+  (Array.isArray(list) ? list.filter(Boolean) : []).forEach((r) => existingMap.set(r.id, r));
+
+  const baseEntry = existingMap.get('base') || JSON.parse(JSON.stringify(DEFAULT_STATE.renderMeta[0]));
+  const officialEntries = OFFICIAL_RENDERS.map((off) => {
+    const prev = existingMap.get(off.id);
+    return {
+      id: off.id,
+      label: off.label,
+      subtitle: off.subtitle,
+      createdAt: off.createdAt,
+      itemCount: off.itemCount,
+      luciaLove: Boolean(prev && prev.luciaLove),
+      isBase: false,
+      isOfficial: true
+    };
+  });
+
+  const officialIds = new Set(['base', ...OFFICIAL_RENDERS.map((o) => o.id)]);
+  const userEntries = (Array.isArray(list) ? list.filter(Boolean) : []).filter((r) => !officialIds.has(r.id));
+
+  return [baseEntry, ...officialEntries, ...userEntries];
 }
 
 function saveState(pushCloud = true) {
@@ -1929,16 +2012,28 @@ async function bootstrapApp() {
   initTableCanvasClickToPlace();
   initDropzone();
 
-  // Cargar fotos guardadas en IndexedDB
+  // Cargar fotos guardadas en IndexedDB + recreaciones oficiales publicadas
   const storedPhotos = await PhotoStore.getAll();
-  renderPhotosMap = Object.assign({ base: BASE_IMAGE_PATH }, storedPhotos);
+  const officialPhotos = Object.fromEntries(OFFICIAL_RENDERS.map((r) => [r.id, r.src]));
+  renderPhotosMap = Object.assign({ base: BASE_IMAGE_PATH }, officialPhotos, storedPhotos);
 
   // Limpiar metadatos huérfanos si se borró la caché del navegador
   state.renderMeta = ensureBaseRenderMeta(
-    state.renderMeta.filter((m) => m.isBase || Boolean(renderPhotosMap[m.id]))
+    state.renderMeta.filter((m) => m.isBase || m.isOfficial || Boolean(renderPhotosMap[m.id]))
   );
+
+  // Si hay una nueva recreación oficial publicada, mostrarla automáticamente al abrir
+  const latestOfficial = OFFICIAL_RENDERS[OFFICIAL_RENDERS.length - 1];
+  if (latestOfficial && state.lastSeenOfficialRenderId !== latestOfficial.id) {
+    state.activeRenderId = latestOfficial.id;
+    state.lastSeenOfficialRenderId = latestOfficial.id;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
   if (!state.renderMeta.some((m) => m.id === state.activeRenderId)) {
-    state.activeRenderId = 'base';
+    state.activeRenderId = latestOfficial ? latestOfficial.id : 'base';
   }
 
   renderAll();
