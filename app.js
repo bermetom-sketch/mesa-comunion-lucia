@@ -15,8 +15,17 @@ const OFFICIAL_RENDERS = [
     src: 'assets/mesa-recreacion-v1.jpg',
     label: 'Recreación 1 (6 elem.)',
     subtitle: 'Caldero con humo, 12 pociones, Hedwig en libros, grajeas 3 pisos, tarro Honeydukes y ranas',
-    createdAt: '12/12 · Oficial',
+    createdAt: '12/12 · v1',
     itemCount: 6,
+    isOfficial: true
+  },
+  {
+    id: 'official_v2',
+    src: 'assets/mesa-recreacion-v2.jpg',
+    label: 'Recreación 2 (10 elem.)',
+    subtitle: '+ Caldero en caja madera, 12 mini calderos, Libro Monstruoso, brochetas Hogwarts y cesta Snitches',
+    createdAt: '12/12 · Oficial',
+    itemCount: 10,
     isOfficial: true
   }
 ];
@@ -210,7 +219,7 @@ const PhotoStore = (() => {
 
 const DEFAULT_STATE = {
   v: 3,
-  updatedTs: 1797107501708,
+  updatedTs: 1797111179891,
   lastAuthor: 'Tamara',
   activeRole: 'Tamara',
   activeTab: 'designer',
@@ -226,7 +235,7 @@ const DEFAULT_STATE = {
       name: 'Cajitas de Ranas de Chocolate',
       description: 'Pequeñas cajas pentagonales burdeos y oro apiladas en el borde delantero listas para coger',
       icon: '🎁',
-      xCm: 198, yCm: 79, widthCm: 30, depthCm: 20, heightLevel: 'bajo', qty: 15, price: 9,
+      xCm: 199, yCm: 77, widthCm: 30, depthCm: 20, heightLevel: 'bajo', qty: 15, price: 9,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
     {
@@ -234,7 +243,7 @@ const DEFAULT_STATE = {
       name: 'Botellitas / Cantimploras de pociones',
       description: 'Fila de botellitas transparentes con bebidas de colores (dorado, rojo, azul) y etiquetas estilo botica mágica en la parte delantera',
       icon: '🧪',
-      xCm: 37, yCm: 49, widthCm: 44, depthCm: 18, heightLevel: 'bajo', qty: 12, price: 15,
+      xCm: 56, yCm: 46, widthCm: 44, depthCm: 18, heightLevel: 'bajo', qty: 12, price: 15,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
     {
@@ -248,7 +257,7 @@ const DEFAULT_STATE = {
     {
       id: 'item_1797107194075_137',
       name: 'Caldero pociones',
-      description: 'Negro con humo blanco',
+      description: 'Negro con humo blanco. Sobre una caja de madera.',
       icon: '🧪',
       xCm: 21, yCm: 18, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
@@ -267,6 +276,38 @@ const DEFAULT_STATE = {
       description: 'Tarro de plástico transparente de dos alturas. Con candy canes en el primer piso y palitos de pica pica en el centro. Tiene un logo de honeydukes',
       icon: '🧁',
       xCm: 198, yCm: 50, widthCm: 25, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797110753666_571',
+      name: 'Calderos pequeños',
+      description: '12 calderos pequeños con gominolas en forma de gusanos de colores dentro ( en bolsas transparentes cada 3 o 4 gusanos)',
+      icon: '🧪',
+      xCm: 19, yCm: 45, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797110844600_894',
+      name: 'Monstruoso libro de los monstruos',
+      description: '',
+      icon: '📚',
+      xCm: 22, yCm: 79, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797111003662_288',
+      name: 'Brochetas de chuches',
+      description: 'Brochetas de chuches de los colores de las casas de howarts (rojo, amarillo, verde y azul). Las brochetas estarán pinchadas en una caja de cartón alargada negra',
+      icon: '🍬',
+      xCm: 152, yCm: 26, widthCm: 40, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797111179890_982',
+      name: 'Cesta con sniches',
+      description: 'Cesta de mimbre alargada y bajita con Ferrero rochers con alas de cartulina imitando la snich dorada ( unos 20)',
+      icon: '🍫',
+      xCm: 152, yCm: 79, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     }
   ],
