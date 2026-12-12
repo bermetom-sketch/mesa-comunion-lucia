@@ -237,7 +237,7 @@ const PhotoStore = (() => {
 
 const DEFAULT_STATE = {
   v: 3,
-  updatedTs: 1797112569377,
+  updatedTs: 1797113326076,
   lastAuthor: 'Tamara',
   activeRole: 'Tamara',
   activeTab: 'designer',
@@ -261,7 +261,7 @@ const DEFAULT_STATE = {
       name: 'Botellitas / Cantimploras de pociones',
       description: 'Fila de botellitas transparentes con bebidas de colores (dorado, rojo, azul) y etiquetas estilo botica mágica en la parte delantera',
       icon: '🧪',
-      xCm: 27, yCm: 36, widthCm: 44, depthCm: 18, heightLevel: 'bajo', qty: 12, price: 15,
+      xCm: 22, yCm: 41, widthCm: 44, depthCm: 18, heightLevel: 'bajo', qty: 12, price: 15,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
     {
@@ -269,7 +269,7 @@ const DEFAULT_STATE = {
       name: 'Búho blanco (Hedwig) sobre libros antiguos',
       description: 'Pila de libros vintage oscuros con un búho blanco decorativo posado encima y detalles dorados',
       icon: '🦉',
-      xCm: 74, yCm: 29, widthCm: 30, depthCm: 26, heightLevel: 'medio', qty: 1, price: 10,
+      xCm: 76, yCm: 46, widthCm: 30, depthCm: 26, heightLevel: 'medio', qty: 1, price: 10,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
     {
@@ -293,7 +293,7 @@ const DEFAULT_STATE = {
       name: 'Expositor con cando canes y palitos de pica pica',
       description: 'Tarro de plástico transparente de dos alturas. Con candy canes en el primer piso y palitos de pica pica en el centro. Tiene un logo de honeydukes',
       icon: '🧁',
-      xCm: 202, yCm: 52, widthCm: 25, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      xCm: 197, yCm: 49, widthCm: 25, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
     {
@@ -339,7 +339,7 @@ const DEFAULT_STATE = {
     {
       id: 'item_1797112474687_361',
       name: 'Donetes mandragora',
-      description: 'Donetes de chocolate negro embolsado individualmente. Cada uno pinchado con una madrastra de cartulina con palillo. Ponlos en una bandeja de mimbre alargada.',
+      description: 'Donetes de chocolate negro embolsado individualmente. Cada uno pinchado con una mandrágora de cartulina con palillo. Ponlos en una bandeja de mimbre alargada.',
       icon: '🍰',
       xCm: 110, yCm: 79, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
@@ -377,14 +377,43 @@ let liveEventSource = null;
 let lastPushedSig = '';
 let toastTimer = null;
 
+function normalizeItem(raw) {
+  return {
+    id: raw.id || ('item_' + Date.now() + '_' + Math.floor(Math.random() * 999)),
+    name: raw.name || '',
+    description: raw.description || '',
+    icon: raw.icon || '🍬',
+    xCm: Number(raw.xCm ?? 110),
+    yCm: Number(raw.yCm ?? 50),
+    widthCm: Number(raw.widthCm ?? 30),
+    depthCm: Number(raw.depthCm ?? 25),
+    heightLevel: raw.heightLevel || 'medio',
+    qty: Number(raw.qty ?? 1),
+    price: Number(raw.price ?? 0),
+    link: raw.link || '',
+    bought: Boolean(raw.bought),
+    luciaVote: raw.luciaVote || '',
+    luciaNote: raw.luciaNote || ''
+  };
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
+      const localTs = Number(parsed.updatedTs || 0);
+      const defaultTs = Number(DEFAULT_STATE.updatedTs || 0);
+      const usePublishedDefault = defaultTs > localTs;
+
       const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
       merged.baseOwned = Object.assign({}, DEFAULT_STATE.baseOwned, parsed.baseOwned || {});
-      merged.items = Array.isArray(parsed.items) ? parsed.items : [];
+      merged.items = usePublishedDefault
+        ? JSON.parse(JSON.stringify(DEFAULT_STATE.items))
+        : (Array.isArray(parsed.items) ? parsed.items.map(normalizeItem) : []);
+      if (usePublishedDefault) {
+        merged.updatedTs = defaultTs;
+      }
       merged.notes = Array.isArray(parsed.notes) ? parsed.notes : [];
       merged.renderMeta = ensureBaseRenderMeta(parsed.renderMeta);
       return merged;
@@ -557,13 +586,34 @@ function setSyncBadge(status, text) {
   label.textContent = text;
 }
 
+function compactItemForCloud(it) {
+  const out = {
+    id: it.id,
+    name: it.name,
+    icon: it.icon || '🍬',
+    xCm: it.xCm,
+    yCm: it.yCm,
+    widthCm: it.widthCm,
+    depthCm: it.depthCm,
+    heightLevel: it.heightLevel || 'medio'
+  };
+  if (it.description) out.description = it.description;
+  if (it.qty && it.qty !== 1) out.qty = it.qty;
+  if (it.price) out.price = it.price;
+  if (it.link) out.link = it.link;
+  if (it.bought) out.bought = true;
+  if (it.luciaVote) out.luciaVote = it.luciaVote;
+  if (it.luciaNote) out.luciaNote = it.luciaNote;
+  return out;
+}
+
 function buildCloudPayload() {
   return {
     v: 3,
     ts: state.updatedTs || Date.now(),
     by: state.activeRole || 'Tamara',
     baseOwned: state.baseOwned,
-    items: state.items,
+    items: state.items.map(compactItemForCloud),
     notes: state.notes.slice(-40)
   };
 }
@@ -577,7 +627,7 @@ function mergeIncomingCloud(cloud) {
   state.updatedTs = incomingTs;
   state.lastAuthor = cloud.by || state.lastAuthor;
   if (cloud.baseOwned) state.baseOwned = Object.assign({}, DEFAULT_STATE.baseOwned, cloud.baseOwned);
-  if (Array.isArray(cloud.items)) state.items = cloud.items;
+  if (Array.isArray(cloud.items)) state.items = cloud.items.map(normalizeItem);
   if (Array.isArray(cloud.notes)) state.notes = cloud.notes;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
