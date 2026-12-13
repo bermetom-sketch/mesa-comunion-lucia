@@ -55,8 +55,17 @@ const OFFICIAL_RENDERS = [
     src: 'assets/mesa-recreacion-v5.jpg',
     label: 'Recreación 5 (Andén 9 ¾)',
     subtitle: '+ Fondo de ladrillos Andén 9 ¾ colgado del arco y 4 relojes de arena de Hogwarts',
-    createdAt: '13/12 · Oficial',
+    createdAt: '13/12 · v5',
     itemCount: 13,
+    isOfficial: true
+  },
+  {
+    id: 'official_v6',
+    src: 'assets/mesa-recreacion-v6.jpg',
+    label: 'Recreación 6 (16 elem. + Suelo)',
+    subtitle: '+ Candelabros dorados, caballete «Comunión de Lucía» y paquetes Correo Búho con Sombrero',
+    createdAt: '13/12 · Oficial',
+    itemCount: 16,
     isOfficial: true
   }
 ];
@@ -279,7 +288,7 @@ const PhotoStore = (() => {
 
 const DEFAULT_STATE = {
   v: 3,
-  updatedTs: 1797173576265,
+  updatedTs: 1797175774089,
   lastAuthor: 'Tamara',
   activeRole: 'Tamara',
   activeTab: 'designer',
@@ -296,6 +305,7 @@ const DEFAULT_STATE = {
       name: 'Cajitas de Ranas de Chocolate',
       description: 'Pequeñas cajas pentagonales burdeos y oro apiladas en el borde delantero listas para coger',
       icon: '🎁',
+      surface: 'table',
       xCm: 199, yCm: 77, widthCm: 30, depthCm: 20, heightLevel: 'bajo', qty: 15, price: 9,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
@@ -304,6 +314,7 @@ const DEFAULT_STATE = {
       name: 'Botellitas / Cantimploras de pociones',
       description: 'Fila de botellitas transparentes con bebidas de colores (dorado, rojo, azul) y etiquetas estilo botica mágica en la parte delantera',
       icon: '🧪',
+      surface: 'table',
       xCm: 22, yCm: 41, widthCm: 44, depthCm: 18, heightLevel: 'bajo', qty: 12, price: 15,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
@@ -312,6 +323,7 @@ const DEFAULT_STATE = {
       name: 'Búho blanco (Hedwig) sobre libros antiguos',
       description: 'Pila de libros vintage oscuros con un búho blanco decorativo posado encima y detalles dorados',
       icon: '🦉',
+      surface: 'table',
       xCm: 76, yCm: 46, widthCm: 30, depthCm: 26, heightLevel: 'medio', qty: 1, price: 10,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
@@ -320,6 +332,7 @@ const DEFAULT_STATE = {
       name: 'Caldero pociones',
       description: 'Negro con humo blanco. Sobre una caja de madera.',
       icon: '🧪',
+      surface: 'table',
       xCm: 21, yCm: 18, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
@@ -328,6 +341,7 @@ const DEFAULT_STATE = {
       name: 'Expositor con cajas de grajeas de todos los sabores',
       description: 'Expositor negro en modo escalera de tres pisos con cajas de grajeas de todos los sabores ( unas 20)',
       icon: '🍬',
+      surface: 'table',
       xCm: 198, yCm: 26, widthCm: 30, depthCm: 20, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
@@ -336,6 +350,7 @@ const DEFAULT_STATE = {
       name: 'Expositor con cando canes y palitos de pica pica',
       description: 'Tarro de plástico transparente de dos alturas. Con candy canes en el primer piso y palitos de pica pica en el centro. Tiene un logo de honeydukes',
       icon: '🧁',
+      surface: 'table',
       xCm: 197, yCm: 49, widthCm: 25, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
@@ -344,6 +359,7 @@ const DEFAULT_STATE = {
       name: 'Calderos pequeños',
       description: '12 calderos pequeños con gominolas en forma de gusanos de colores dentro ( en bolsas transparentes cada 3 o 4 gusanos)',
       icon: '🧪',
+      surface: 'table',
       xCm: 19, yCm: 53, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
@@ -352,6 +368,7 @@ const DEFAULT_STATE = {
       name: 'Monstruoso libro de los monstruos',
       description: '',
       icon: '📚',
+      surface: 'table',
       xCm: 22, yCm: 79, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
@@ -360,6 +377,7 @@ const DEFAULT_STATE = {
       name: 'Brochetas de chuches',
       description: 'Brochetas de chuches de los colores de las casas de howarts (rojo, amarillo, verde y azul). Las brochetas estarán pinchadas en una caja de cartón alargada negra',
       icon: '🍬',
+      surface: 'table',
       xCm: 152, yCm: 26, widthCm: 40, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
@@ -368,6 +386,7 @@ const DEFAULT_STATE = {
       name: 'Cesta con sniches',
       description: 'Cesta de mimbre alargada y bajita con Ferrero rochers con alas de cartulina imitando la snich dorada ( unos 20)',
       icon: '🍫',
+      surface: 'table',
       xCm: 152, yCm: 79, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
@@ -376,6 +395,7 @@ const DEFAULT_STATE = {
       name: 'Cofre de gringotts',
       description: 'Cofre medio abierto de madera con monedas de chocolate. Monedas dentro del cofre y saliendo de el.',
       icon: '🍫',
+      surface: 'table',
       xCm: 68, yCm: 79, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
@@ -395,6 +415,33 @@ const DEFAULT_STATE = {
       icon: '👑',
       surface: 'table',
       xCm: 103, yCm: 25, widthCm: 45, depthCm: 25, heightLevel: 'alto', qty: 1, price: 0,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797175473730_817',
+      name: 'Candelabros dorados con velas',
+      description: 'Pareja de candelabros altos dorados con velas blancas cálidas colocados junto a los pies del arco de globos',
+      icon: '🕯️',
+      surface: 'table',
+      xCm: 56, yCm: 28, widthCm: 18, depthCm: 18, heightLevel: 'alto', qty: 2, price: 12,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797175636642_535',
+      name: 'Caballete de pintura con cuadro',
+      description: 'Caballete madera clara. En el cuadro que ponga " comunión de Lucía " y una imagen de harry potter versión dibujo animado.',
+      icon: '🪧',
+      surface: 'floor-right',
+      xCm: 31, yCm: 46, widthCm: 30, depthCm: 25, heightLevel: 'alto', qty: 1, price: 0,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797175774089_624',
+      name: 'Cajas de mensajería',
+      description: 'Un par de paquetes grandes envueltos como la mensajería de búhos de harry potter. Sobre los paquetes una bufanda de griffindor cayendo en cascada y sobre ella el sombrero seleccionador.',
+      icon: '🎁',
+      surface: 'floor-right',
+      xCm: 44, yCm: 82, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     }
   ],
