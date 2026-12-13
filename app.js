@@ -6,6 +6,10 @@
 
 const TABLE_WIDTH_CM = 220;
 const TABLE_DEPTH_CM = 100;
+const FLOOR_SIDE_CM = 65;
+const FLOOR_FRONT_CM = 62;
+const STAGE_WIDTH_CM = FLOOR_SIDE_CM + TABLE_WIDTH_CM + FLOOR_SIDE_CM; // 350 cm
+const STAGE_DEPTH_CM = TABLE_DEPTH_CM + FLOOR_FRONT_CM;                // 162 cm
 const ARCH_LEFT_CM = 42;
 const ARCH_RIGHT_CM = 178;
 const BASE_IMAGE_PATH = 'assets/mesa-base.jpg';
@@ -42,8 +46,17 @@ const OFFICIAL_RENDERS = [
     src: 'assets/mesa-recreacion-v4.jpg',
     label: 'Recreación 4 (12 elem.)',
     subtitle: 'Hedwig centro-izq., Cofre de Gringotts con monedas y Donetes Mandrágora en centro-frente',
-    createdAt: '12/12 · Oficial',
+    createdAt: '12/12 · v4',
     itemCount: 12,
+    isOfficial: true
+  },
+  {
+    id: 'official_v5',
+    src: 'assets/mesa-recreacion-v5.jpg',
+    label: 'Recreación 5 (Andén 9 ¾)',
+    subtitle: '+ Fondo de ladrillos Andén 9 ¾ colgado del arco y 4 relojes de arena de Hogwarts',
+    createdAt: '13/12 · Oficial',
+    itemCount: 13,
     isOfficial: true
   }
 ];
@@ -54,7 +67,7 @@ const NTFY_TOPIC = 'mesa_comunion_lucia_estudio_v3_10p2BGynhsPss';
 const NTFY_URL = `https://ntfy.sh/${NTFY_TOPIC}`;
 
 const ICON_OPTIONS = [
-  '🍬', '🧁', '🍫', '🧪', '🕯️', '🪧', '🎁', '💐', '🦉', '⚡', '🌵', '🎀', '📚', '👑', '🎈', '🍰'
+  '🍬', '🧁', '🍫', '🧪', '🕯️', '🪧', '🎁', '💐', '🦉', '⚡', '🌵', '🎀', '📚', '👑', '🎈', '🍰', '🧳', '🧹', '🏮', '🪴'
 ];
 
 const BASE_ITEMS = [
@@ -78,56 +91,85 @@ const BASE_ITEMS = [
     name: 'Arco de globos (negro, rojo, dorado y blanco perla) anclado a la mesa',
     detail: 'Con pinzas/soporte de mesa, centrado (~136 cm) sin llegar a las puntas',
     search: 'arco globos mesa abrazadera negro rojo dorado blanco perla'
+  },
+  {
+    id: 'base-anden934',
+    icon: '🧱',
+    name: 'Fondo de ladrillos con logo Andén 9 ¾ colgado del arco',
+    detail: 'Tela o vinilo estilo película colgando del interior del arco centrado',
+    search: 'fondo ladrillos anden 9 3/4 harry potter decoracion fiesta'
   }
 ];
 
 const QUICK_PRESETS = [
   {
+    name: 'Baúl y maletas vintage (Suelo izq.)',
+    description: 'Pila de 2 maletas vintage de cuero marrón y baúl escolar de Hogwarts con pegatinas de viaje y bufanda granate asomando, apoyados en el suelo junto al lado izquierdo de la mesa',
+    icon: '🧳',
+    surface: 'floor-left',
+    xCm: 34, yCm: 92, widthCm: 48, depthCm: 38, heightLevel: 'medio', qty: 1, price: 0
+  },
+  {
+    name: 'Escoba Nimbus / Carro equipaje (Suelo der.)',
+    description: 'Escoba mágica estilo Nimbus 2000 apoyada junto al lado derecho de la mesa sobre el suelo con un cartel o jaula decorativa',
+    icon: '🧹',
+    surface: 'floor-right',
+    xCm: 32, yCm: 88, widthCm: 42, depthCm: 36, heightLevel: 'alto', qty: 1, price: 0
+  },
+  {
+    name: 'Cartel de pie «Andén 9 ¾» (Suelo delante)',
+    description: 'Letrero decorativo o atril bajo apoyado en el suelo justo delante del centro de la mesa con estética de Hogwarts y Comunión de Lucía',
+    icon: '🪧',
+    surface: 'floor-front',
+    xCm: 110, yCm: 28, widthCm: 50, depthCm: 28, heightLevel: 'bajo', qty: 1, price: 10
+  },
+  {
+    name: 'Faroles dorados con velas (Suelo delante)',
+    description: 'Pareja de faroles metálicos grandes en negro/dorado con velas LED cálidas apoyados en el suelo delante de la mesa',
+    icon: '🏮',
+    surface: 'floor-front',
+    xCm: 50, yCm: 28, widthCm: 34, depthCm: 30, heightLevel: 'medio', qty: 2, price: 16
+  },
+  {
     name: 'Cartel «Comunión de Lucía»',
     description: 'Letrero elegante en dorado y negro o pergamino con tipografía bonita que ponga «Comunión de Lucía» elevado en el centro bajo el arco',
     icon: '🪧',
+    surface: 'table',
     xCm: 110, yCm: 25, widthCm: 48, depthCm: 15, heightLevel: 'alto', qty: 1, price: 8
   },
   {
     name: 'Torre de Snitches (Ferrero Rocher)',
     description: 'Soporte escalonado de 3 alturas con bombones dorados Ferrero Rocher decorados con pequeñas alas doradas',
     icon: '🍫',
+    surface: 'table',
     xCm: 110, yCm: 58, widthCm: 42, depthCm: 30, heightLevel: 'alto', qty: 1, price: 14
   },
   {
     name: 'Tarros de cristal con chuches embolsadas',
     description: '3 tarros boticarios de cristal transparente con tapa dorada llenos de chucherías en bolsitas individuales en tonos rojos, dorados y blancos',
     icon: '🍬',
+    surface: 'table',
     xCm: 66, yCm: 52, widthCm: 34, depthCm: 26, heightLevel: 'medio', qty: 3, price: 12
-  },
-  {
-    name: 'Botellitas / Cantimploras de pociones',
-    description: 'Fila de botellitas transparentes con bebidas de colores (dorado, rojo, azul) y etiquetas estilo botica mágica en la parte delantera',
-    icon: '🧪',
-    xCm: 110, yCm: 82, widthCm: 44, depthCm: 18, heightLevel: 'bajo', qty: 12, price: 15
   },
   {
     name: 'Candelabros dorados con velas',
     description: 'Pareja de candelabros altos dorados con velas blancas cálidas colocados junto a los pies del arco de globos',
     icon: '🕯️',
+    surface: 'table',
     xCm: 56, yCm: 28, widthCm: 18, depthCm: 18, heightLevel: 'alto', qty: 2, price: 12
   },
   {
     name: 'Jaulas negras con mini cactus (recuerdos)',
     description: 'Grupo de pequeñas jaulas decorativas negras con mini cactus naturales dentro como detalle para los invitados',
     icon: '🌵',
+    surface: 'table',
     xCm: 196, yCm: 60, widthCm: 32, depthCm: 32, heightLevel: 'medio', qty: 15, price: 22
-  },
-  {
-    name: 'Búho blanco (Hedwig) sobre libros antiguos',
-    description: 'Pila de libros vintage oscuros con un búho blanco decorativo posado encima y detalles dorados',
-    icon: '🦉',
-    xCm: 22, yCm: 44, widthCm: 30, depthCm: 26, heightLevel: 'medio', qty: 1, price: 10
   },
   {
     name: 'Bandeja de cupcakes / galletas decoradas',
     description: 'Bandeja dorada elevada con cupcakes de crema blanca, perlas comestibles doradas y toppers festivos',
     icon: '🧁',
+    surface: 'table',
     xCm: 154, yCm: 52, widthCm: 34, depthCm: 28, heightLevel: 'medio', qty: 18, price: 16
   },
   {
@@ -237,7 +279,7 @@ const PhotoStore = (() => {
 
 const DEFAULT_STATE = {
   v: 3,
-  updatedTs: 1797113326076,
+  updatedTs: 1797173576265,
   lastAuthor: 'Tamara',
   activeRole: 'Tamara',
   activeTab: 'designer',
@@ -245,7 +287,8 @@ const DEFAULT_STATE = {
   baseOwned: {
     'base-mantel': false,
     'base-camino': false,
-    'base-arco': false
+    'base-arco': false,
+    'base-anden934': false
   },
   items: [
     {
@@ -341,7 +384,17 @@ const DEFAULT_STATE = {
       name: 'Donetes mandragora',
       description: 'Donetes de chocolate negro embolsado individualmente. Cada uno pinchado con una mandrágora de cartulina con palillo. Ponlos en una bandeja de mimbre alargada.',
       icon: '🍰',
+      surface: 'table',
       xCm: 110, yCm: 79, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797173446891_990',
+      name: 'Relojes de arena de las casas de howarts',
+      description: 'Cuatro relojes de arena con estructura negra y arenas de los colores de las casas (azul, amarillo, rojo y verde). Con el escudo de cada casa encima',
+      icon: '👑',
+      surface: 'table',
+      xCm: 103, yCm: 25, widthCm: 45, depthCm: 25, heightLevel: 'alto', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     }
   ],
@@ -369,6 +422,8 @@ let renderPhotosMap = Object.assign(
 let selectedItemId = null;
 let editingItemId = null;
 let selectedIcon = ICON_OPTIONS[0];
+let formSurface = 'table';
+let itemsFilter = 'all';
 let compareEnabled = false;
 let comparePct = 50;
 let dragState = null;
@@ -377,12 +432,18 @@ let liveEventSource = null;
 let lastPushedSig = '';
 let toastTimer = null;
 
+function normalizeSurface(s) {
+  if (s === 'floor-left' || s === 'floor-right' || s === 'floor-front') return s;
+  return 'table';
+}
+
 function normalizeItem(raw) {
   return {
     id: raw.id || ('item_' + Date.now() + '_' + Math.floor(Math.random() * 999)),
     name: raw.name || '',
     description: raw.description || '',
     icon: raw.icon || '🍬',
+    surface: normalizeSurface(raw.surface),
     xCm: Number(raw.xCm ?? 110),
     yCm: Number(raw.yCm ?? 50),
     widthCm: Number(raw.widthCm ?? 30),
@@ -497,6 +558,17 @@ function showToast(message, durationMs = 3400) {
   }, durationMs);
 }
 
+function isFloorSurface(surface) {
+  return surface === 'floor-left' || surface === 'floor-right' || surface === 'floor-front';
+}
+
+function describeSurfaceBadge(surface) {
+  if (surface === 'floor-left') return '🪵 Suelo izq.';
+  if (surface === 'floor-right') return '🪵 Suelo der.';
+  if (surface === 'floor-front') return '🪵 Suelo delante';
+  return '🟥 Mesa';
+}
+
 function describeHorizontalZone(xCm) {
   if (xCm < ARCH_LEFT_CM + 2) return 'en el extremo izquierdo (fuera del arco de globos)';
   if (xCm < 88) return 'en la zona centro-izquierda, bajo el arco de globos';
@@ -525,7 +597,52 @@ function describeShortZoneY(yCm) {
   return 'Frente';
 }
 
-function describeHeight(h) {
+function describeItemLocationShort(item) {
+  const s = normalizeSurface(item.surface);
+  if (s === 'table') {
+    return `${describeShortZoneX(item.xCm)} · ${describeShortZoneY(item.yCm)}`;
+  }
+  if (s === 'floor-front') {
+    const posH = item.xCm < 75 ? 'izquierda' : item.xCm > 145 ? 'derecha' : 'centro';
+    const posD = item.yCm < 30 ? 'pegado al mantel' : 'un poco adelantado';
+    return `Suelo delante (${posH}, ${posD})`;
+  }
+  const sideLabel = s === 'floor-left' ? 'Suelo izq.' : 'Suelo der.';
+  const posD = item.yCm < 45 ? 'atrás junto a pared' : item.yCm < 105 ? 'junto al lateral de la mesa' : 'esquina delantera';
+  return `${sideLabel} (${posD})`;
+}
+
+function describeItemLocationPrompt(item) {
+  const s = normalizeSurface(item.surface);
+  if (s === 'table') {
+    return `${describeHorizontalZone(item.xCm)}, ${describeDepthZone(item.yCm)}`;
+  }
+  if (s === 'floor-front') {
+    const posH = item.xCm < 75
+      ? 'en el lado izquierdo frente a la mesa'
+      : item.xCm > 145
+        ? 'en el lado derecho frente a la mesa'
+        : 'en el centro justo delante de la mesa';
+    const posD = item.yCm < 30 ? 'pegado a la caída del mantel de terciopelo rojo' : 'ligeramente adelantado sobre el suelo de madera';
+    return `apoyado EN EL SUELO DELANTE DE LA MESA, ${posH}, ${posD}`;
+  }
+  const sideText = s === 'floor-left'
+    ? 'apoyado EN EL SUELO AL LADO IZQUIERDO DE LA MESA'
+    : 'apoyado EN EL SUELO AL LADO DERECHO DE LA MESA';
+  const depthText = item.yCm < 45
+    ? 'en la zona trasera cerca de la pared'
+    : item.yCm < 105
+      ? 'junto al costado de la mesa'
+      : 'en la esquina delantera lateral';
+  return `${sideText}, ${depthText}`;
+}
+
+function describeHeight(h, surface = 'table') {
+  if (isFloorSurface(surface)) {
+    if (h === 'alto') return 'altura grande/alta (destacando desde el suelo hasta casi la altura de la mesa o más)';
+    if (h === 'bajo') return 'altura baja apoyado sobre el suelo';
+    return 'altura media apoyado sobre el suelo';
+  }
   if (h === 'alto') return 'altura elevada (torre/soporte alto protagonista)';
   if (h === 'bajo') return 'al ras de la mesa (perfil bajo)';
   return 'altura media (con elevador o tarro mediano)';
@@ -537,7 +654,79 @@ function describeShortHeight(h) {
   return 'Medio';
 }
 
-function zoneKeysFromCoords(xCm, yCm) {
+function itemToStageCoords(item) {
+  const s = normalizeSurface(item.surface);
+  if (s === 'floor-left') {
+    return {
+      sx: clamp(item.xCm, 10, FLOOR_SIDE_CM - 8),
+      sy: clamp(item.yCm, 14, STAGE_DEPTH_CM - 14)
+    };
+  }
+  if (s === 'floor-right') {
+    return {
+      sx: FLOOR_SIDE_CM + TABLE_WIDTH_CM + clamp(item.xCm, 8, FLOOR_SIDE_CM - 10),
+      sy: clamp(item.yCm, 14, STAGE_DEPTH_CM - 14)
+    };
+  }
+  if (s === 'floor-front') {
+    return {
+      sx: FLOOR_SIDE_CM + clamp(item.xCm, 14, TABLE_WIDTH_CM - 14),
+      sy: TABLE_DEPTH_CM + clamp(item.yCm, 10, FLOOR_FRONT_CM - 10)
+    };
+  }
+  return {
+    sx: FLOOR_SIDE_CM + clamp(item.xCm, 10, TABLE_WIDTH_CM - 10),
+    sy: clamp(item.yCm, 16, TABLE_DEPTH_CM - 10)
+  };
+}
+
+function stageCoordsToSurfaceAndLocal(sx, sy, item) {
+  const halfW = clamp((item?.widthCm || 30) / 2, 8, 55);
+  const halfD = clamp((item?.depthCm || 25) / 2, 8, 32);
+
+  if (sx < FLOOR_SIDE_CM) {
+    return {
+      surface: 'floor-left',
+      xCm: Math.round(clamp(sx, 10, FLOOR_SIDE_CM - 10)),
+      yCm: Math.round(clamp(sy, 14, STAGE_DEPTH_CM - 14))
+    };
+  }
+  if (sx > FLOOR_SIDE_CM + TABLE_WIDTH_CM) {
+    return {
+      surface: 'floor-right',
+      xCm: Math.round(clamp(sx - (FLOOR_SIDE_CM + TABLE_WIDTH_CM), 10, FLOOR_SIDE_CM - 10)),
+      yCm: Math.round(clamp(sy, 14, STAGE_DEPTH_CM - 14))
+    };
+  }
+  if (sy > TABLE_DEPTH_CM) {
+    return {
+      surface: 'floor-front',
+      xCm: Math.round(clamp(sx - FLOOR_SIDE_CM, Math.min(halfW, 30), TABLE_WIDTH_CM - Math.min(halfW, 30))),
+      yCm: Math.round(clamp(sy - TABLE_DEPTH_CM, 12, FLOOR_FRONT_CM - 12))
+    };
+  }
+  return {
+    surface: 'table',
+    xCm: Math.round(clamp(sx - FLOOR_SIDE_CM, Math.min(halfW, 30), TABLE_WIDTH_CM - Math.min(halfW, 30))),
+    yCm: Math.round(clamp(sy, Math.max(18, Math.min(halfD, 25)), TABLE_DEPTH_CM - Math.min(halfD, 22)))
+  };
+}
+
+function zoneKeysFromCoords(xCm, yCm, surface = 'table') {
+  const s = normalizeSurface(surface);
+  if (s === 'floor-front') {
+    const zx = xCm < 75 ? 'front-left' : xCm > 145 ? 'front-right' : 'front-center';
+    const zy = yCm < 30 ? 'near' : 'far';
+    return { zx, zy };
+  }
+  if (s === 'floor-left' || s === 'floor-right') {
+    const zx = s === 'floor-left'
+      ? (xCm > 34 ? 'inner' : 'outer')
+      : (xCm < 32 ? 'inner' : 'outer');
+    const zy = yCm < 45 ? 'side-back' : yCm < 105 ? 'side-mid' : 'side-front';
+    return { zx, zy };
+  }
+
   let zx = 'center';
   if (xCm < 44) zx = 'far-left';
   else if (xCm < 88) zx = 'mid-left';
@@ -553,7 +742,19 @@ function zoneKeysFromCoords(xCm, yCm) {
   return { zx, zy };
 }
 
-function coordsFromZoneKeys(zx, zy) {
+function coordsFromZoneKeys(zx, zy, surface = 'table') {
+  const s = normalizeSurface(surface);
+  if (s === 'floor-front') {
+    const xMap = { 'front-left': 45, 'front-center': 110, 'front-right': 175 };
+    const yMap = { 'near': 22, 'far': 44 };
+    return { xCm: xMap[zx] ?? 110, yCm: yMap[zy] ?? 26 };
+  }
+  if (s === 'floor-left' || s === 'floor-right') {
+    const xInner = s === 'floor-left' ? 44 : 20;
+    const xOuter = s === 'floor-left' ? 22 : 44;
+    const yMap = { 'side-back': 30, 'side-mid': 82, 'side-front': 132 };
+    return { xCm: zx === 'outer' ? xOuter : xInner, yCm: yMap[zy] ?? 82 };
+  }
   const xMap = {
     'far-left': 22,
     'mid-left': 68,
@@ -587,6 +788,7 @@ function setSyncBadge(status, text) {
 }
 
 function compactItemForCloud(it) {
+  const surf = normalizeSurface(it.surface);
   const out = {
     id: it.id,
     name: it.name,
@@ -597,6 +799,7 @@ function compactItemForCloud(it) {
     depthCm: it.depthCm,
     heightLevel: it.heightLevel || 'medio'
   };
+  if (surf !== 'table') out.surface = surf;
   if (it.description) out.description = it.description;
   if (it.qty && it.qty !== 1) out.qty = it.qty;
   if (it.price) out.price = it.price;
@@ -1059,38 +1262,38 @@ async function downloadActiveStageImage() {
 
 function shareCurrentProgressWhatsApp() {
   const itemsText = state.items.length
-    ? state.items.map((it, i) => `${i + 1}. ${it.icon} ${it.name} (${describeShortZoneX(it.xCm)}, ${describeShortZoneY(it.yCm)})`).join('\n')
+    ? state.items.map((it, i) => `${i + 1}. ${it.icon} ${it.name} (${describeItemLocationShort(it)})`).join('\n')
     : 'Todavía solo tenemos la mesa base de 2,20 × 1,00 m vacía.';
-  const text = `✨ Así llevamos la Mesa de Comunión de Lucía (2,20 × 1,00 m · terciopelo rojo + camino dorado + arco centrado):\n\n${itemsText}\n\nMírala aquí: ${window.location.href}`;
+  const text = `✨ Así llevamos la Mesa de Comunión de Lucía (2,20 × 1,00 m · terciopelo rojo + camino dorado + arco con fondo Andén 9 ¾):\n\n${itemsText}\n\nMírala aquí: ${window.location.href}`;
   window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
 }
 
 /* ==========================================================================
-   Plano Interactivo a Escala Real (220 × 100 cm) + Vista Frontal
+   Plano Interactivo a Escala Real (Mesa 220×100 cm + Suelo Izq./Delante/Der.)
    ========================================================================== */
 
 function initStaticArchBalloons() {
   const container = document.getElementById('topArchBalloons');
   if (!container) return;
   const pattern = [
-    { cls: 'b-pearl', size: 13 },
-    { cls: 'b-red', size: 15 },
-    { cls: 'b-black', size: 14 },
-    { cls: 'b-gold', size: 16 },
-    { cls: 'b-red', size: 13 },
-    { cls: 'b-pearl', size: 15 },
-    { cls: 'b-black', size: 16 },
-    { cls: 'b-gold', size: 14 },
-    { cls: 'b-red', size: 16 },
-    { cls: 'b-pearl', size: 13 },
-    { cls: 'b-gold', size: 15 },
-    { cls: 'b-black', size: 15 },
-    { cls: 'b-red', size: 14 },
-    { cls: 'b-pearl', size: 15 },
-    { cls: 'b-gold', size: 14 },
-    { cls: 'b-black', size: 13 },
-    { cls: 'b-red', size: 15 },
-    { cls: 'b-pearl', size: 13 }
+    { cls: 'b-pearl', size: 10 },
+    { cls: 'b-red', size: 12 },
+    { cls: 'b-black', size: 11 },
+    { cls: 'b-gold', size: 12 },
+    { cls: 'b-red', size: 10 },
+    { cls: 'b-pearl', size: 12 },
+    { cls: 'b-black', size: 12 },
+    { cls: 'b-gold', size: 11 },
+    { cls: 'b-red', size: 12 },
+    { cls: 'b-pearl', size: 10 },
+    { cls: 'b-gold', size: 12 },
+    { cls: 'b-black', size: 11 },
+    { cls: 'b-red', size: 11 },
+    { cls: 'b-pearl', size: 12 },
+    { cls: 'b-gold', size: 11 },
+    { cls: 'b-black', size: 10 },
+    { cls: 'b-red', size: 12 },
+    { cls: 'b-pearl', size: 10 }
   ];
   container.innerHTML = pattern
     .map((b) => `<span class="mini-balloon ${b.cls}" style="width:${b.size}px;height:${b.size}px;"></span>`)
@@ -1114,19 +1317,21 @@ function renderBlueprintItems() {
   emptyHint.classList.toggle('hidden', state.items.length > 0);
 
   layer.innerHTML = state.items.map((item, idx) => {
-    const leftPct = (item.xCm / TABLE_WIDTH_CM) * 100;
-    const topPct = (item.yCm / TABLE_DEPTH_CM) * 100;
-    const widthPct = clamp((item.widthCm / TABLE_WIDTH_CM) * 100, 8, 52);
-    const heightPct = clamp((item.depthCm / TABLE_DEPTH_CM) * 100, 14, 52);
+    const { sx, sy } = itemToStageCoords(item);
+    const leftPct = (sx / STAGE_WIDTH_CM) * 100;
+    const topPct = (sy / STAGE_DEPTH_CM) * 100;
+    const widthPct = clamp((item.widthCm / STAGE_WIDTH_CM) * 100, 7.5, 34);
+    const heightPct = clamp((item.depthCm / STAGE_DEPTH_CM) * 100, 12, 34);
     const selectedClass = item.id === selectedItemId ? 'selected' : '';
+    const floorClass = isFloorSurface(item.surface) ? 'on-floor' : '';
     const heightClass = `h-${item.heightLevel || 'medio'}`;
 
     return `
       <div
-        class="placed-item ${selectedClass} ${heightClass}"
+        class="placed-item ${selectedClass} ${floorClass} ${heightClass}"
         data-item-id="${item.id}"
         style="left:${leftPct.toFixed(2)}%;top:${topPct.toFixed(2)}%;width:${widthPct.toFixed(2)}%;height:${heightPct.toFixed(2)}%;"
-        title="${escapeHtml(item.name)} (${item.widthCm}×${item.depthCm} cm · Arrastra para mover)"
+        title="${escapeHtml(item.name)} · ${escapeHtml(describeItemLocationShort(item))} (${item.widthCm}×${item.depthCm} cm · Arrastra para mover)"
       >
         <span class="placed-item-badge">${idx + 1}</span>
         <span class="placed-item-emoji">${escapeHtml(item.icon || '🍬')}</span>
@@ -1173,22 +1378,24 @@ function bindBlueprintDragEvents() {
       const item = state.items.find((it) => it.id === dragState.id);
       if (!item) return;
 
-      const halfW = clamp((item.widthCm || 25) / 2, 8, 60);
-      const halfD = clamp((item.depthCm || 20) / 2, 8, 35);
-      const rawX = ((e.clientX - dragState.rect.left) / dragState.rect.width) * TABLE_WIDTH_CM;
-      const rawY = ((e.clientY - dragState.rect.top) / dragState.rect.height) * TABLE_DEPTH_CM;
+      const rawSx = clamp(((e.clientX - dragState.rect.left) / dragState.rect.width) * STAGE_WIDTH_CM, 8, STAGE_WIDTH_CM - 8);
+      const rawSy = clamp(((e.clientY - dragState.rect.top) / dragState.rect.height) * STAGE_DEPTH_CM, 12, STAGE_DEPTH_CM - 10);
 
-      item.xCm = Math.round(clamp(rawX, halfW, TABLE_WIDTH_CM - halfW));
-      item.yCm = Math.round(clamp(rawY, Math.max(18, halfD), TABLE_DEPTH_CM - halfD));
+      const mapped = stageCoordsToSurfaceAndLocal(rawSx, rawSy, item);
+      item.surface = mapped.surface;
+      item.xCm = mapped.xCm;
+      item.yCm = mapped.yCm;
 
-      el.style.left = `${((item.xCm / TABLE_WIDTH_CM) * 100).toFixed(2)}%`;
-      el.style.top = `${((item.yCm / TABLE_DEPTH_CM) * 100).toFixed(2)}%`;
+      const { sx, sy } = itemToStageCoords(item);
+      el.style.left = `${((sx / STAGE_WIDTH_CM) * 100).toFixed(2)}%`;
+      el.style.top = `${((sy / STAGE_DEPTH_CM) * 100).toFixed(2)}%`;
+      el.classList.toggle('on-floor', isFloorSurface(item.surface));
 
       document.getElementById('dragReadout').textContent =
-        `${item.name}: ${describeShortZoneX(item.xCm)} · ${describeShortZoneY(item.yCm)} (${item.xCm}×${item.yCm} cm)`;
+        `${item.name}: ${describeItemLocationShort(item)}`;
     });
 
-    el.addEventListener('pointerup', (e) => {
+    el.addEventListener('pointerup', () => {
       if (!dragState || dragState.id !== el.dataset.itemId) return;
       el.classList.remove('dragging');
       const wasMoved = dragState.moved;
@@ -1212,13 +1419,17 @@ function initTableCanvasClickToPlace() {
   canvas.addEventListener('click', (e) => {
     if (e.target.closest('.placed-item')) return;
     const rect = canvas.getBoundingClientRect();
-    const xCm = Math.round(clamp(((e.clientX - rect.left) / rect.width) * TABLE_WIDTH_CM, 15, 205));
-    const yCm = Math.round(clamp(((e.clientY - rect.top) / rect.height) * TABLE_DEPTH_CM, 22, 88));
-    const { zx, zy } = zoneKeysFromCoords(xCm, yCm);
+    const rawSx = clamp(((e.clientX - rect.left) / rect.width) * STAGE_WIDTH_CM, 8, STAGE_WIDTH_CM - 8);
+    const rawSy = clamp(((e.clientY - rect.top) / rect.height) * STAGE_DEPTH_CM, 14, STAGE_DEPTH_CM - 12);
+    const mapped = stageCoordsToSurfaceAndLocal(rawSx, rawSy);
+
+    setFormSurface(mapped.surface, false);
+    const { zx, zy } = zoneKeysFromCoords(mapped.xCm, mapped.yCm, mapped.surface);
     document.getElementById('itemZoneX').value = zx;
     document.getElementById('itemZoneY').value = zy;
+
     document.getElementById('dragReadout').textContent =
-      `Punto elegido: ${describeShortZoneX(xCm)} · ${describeShortZoneY(yCm)} (${xCm} cm)`;
+      `Punto elegido: ${describeItemLocationShort(mapped)}`;
     const nameInput = document.getElementById('itemName');
     if (nameInput && window.innerWidth > 768) nameInput.focus();
   });
@@ -1228,19 +1439,19 @@ function renderFrontElevationSvg() {
   const svg = document.getElementById('frontElevationSvg');
   if (!svg) return;
 
-  // Coordenadas: mesa de 220 cm -> X desde 90 hasta 790 (700 px => 3.18 px/cm)
-  const tableLeft = 90;
-  const tableWidthPx = 700;
-  const tableTopY = 310;
-  const tableBottomY = 455;
-  const cmToX = (cm) => tableLeft + (cm / TABLE_WIDTH_CM) * tableWidthPx;
+  // Mesa de 220 cm centrada: X desde 140 hasta 740 (600 px) dejando 140 px de suelo a cada lado
+  const tableLeft = 140;
+  const tableWidthPx = 600;
+  const tableTopY = 305;
+  const floorBaseY = 452;
+  const cmToTableX = (cm) => tableLeft + (cm / TABLE_WIDTH_CM) * tableWidthPx;
 
   // Arco de globos centrado (cm 42 a cm 178) anclado en tableTopY
-  const archLeftX = cmToX(ARCH_LEFT_CM);
-  const archRightX = cmToX(ARCH_RIGHT_CM);
+  const archLeftX = cmToTableX(ARCH_LEFT_CM);
+  const archRightX = cmToTableX(ARCH_RIGHT_CM);
   const archCenterX = (archLeftX + archRightX) / 2;
   const archRx = (archRightX - archLeftX) / 2;
-  const archRy = 215;
+  const archRy = 205;
 
   const colors = ['#1e1d1d', '#8c1724', '#d8ae48', '#f5f0e6'];
   let balloonsSvg = '';
@@ -1249,78 +1460,191 @@ function renderFrontElevationSvg() {
     const t = Math.PI * (1 - i / (totalBalloons - 1));
     const bx = archCenterX + Math.cos(t) * archRx;
     const by = tableTopY - 12 - Math.sin(t) * archRy;
-    const r = 17 + (i % 3) * 3;
+    const r = 15 + (i % 3) * 2.5;
     const col = colors[i % colors.length];
     const stroke = col === '#f5f0e6' ? '#d4cabd' : 'rgba(0,0,0,0.22)';
     balloonsSvg += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${r}" fill="${col}" stroke="${stroke}" stroke-width="1.2" />`;
     if (i % 2 === 0) {
-      const bx2 = archCenterX + Math.cos(t) * (archRx - 16);
-      const by2 = tableTopY - 10 - Math.sin(t) * (archRy - 16);
+      const bx2 = archCenterX + Math.cos(t) * (archRx - 14);
+      const by2 = tableTopY - 10 - Math.sin(t) * (archRy - 14);
       const col2 = colors[(i + 2) % colors.length];
-      balloonsSvg += `<circle cx="${bx2.toFixed(1)}" cy="${by2.toFixed(1)}" r="${r - 4}" fill="${col2}" stroke="rgba(0,0,0,0.18)" stroke-width="1" />`;
+      balloonsSvg += `<circle cx="${bx2.toFixed(1)}" cy="${by2.toFixed(1)}" r="${r - 3.5}" fill="${col2}" stroke="rgba(0,0,0,0.18)" stroke-width="1" />`;
     }
   }
 
-  // Elementos ordenados de atrás hacia delante para profundidad natural
-  const sortedItems = [...state.items].sort((a, b) => a.yCm - b.yCm);
-  const heightPxMap = { bajo: 42, medio: 84, alto: 138 };
+  // Elementos sobre la mesa
+  const tableItems = state.items.filter((it) => normalizeSurface(it.surface) === 'table').sort((a, b) => a.yCm - b.yCm);
+  const heightPxMap = { bajo: 40, medio: 78, alto: 124 };
 
-  const itemsSvg = sortedItems.map((item) => {
-    const wPx = clamp((item.widthCm / TABLE_WIDTH_CM) * tableWidthPx, 52, 220);
+  const tableItemsSvg = tableItems.map((item) => {
+    const wPx = clamp((item.widthCm / TABLE_WIDTH_CM) * tableWidthPx, 48, 200);
     const isRearTall = item.heightLevel === 'alto' && item.yCm < 35;
-    const hPx = (heightPxMap[item.heightLevel] || 84) + (isRearTall ? 44 : 0);
-    const xPx = cmToX(item.xCm) - wPx / 2;
-    const depthOffset = ((item.yCm - 50) / 50) * 10;
+    const hPx = (heightPxMap[item.heightLevel] || 78) + (isRearTall ? 36 : 0);
+    const xPx = cmToTableX(item.xCm) - wPx / 2;
+    const depthOffset = ((item.yCm - 50) / 50) * 8;
     const yPx = tableTopY - hPx + depthOffset;
     const fill = item.heightLevel === 'alto' ? '#fdf6e7' : item.heightLevel === 'medio' ? '#ffffff' : '#f8f2e8';
     const topBar = item.heightLevel === 'alto' ? '#7a1420' : item.heightLevel === 'medio' ? '#b88a2e' : '#6c6057';
-    const shortName = item.name.length > 18 ? item.name.slice(0, 17) + '…' : item.name;
-    const labelBaseY = isRearTall ? yPx + 26 : yPx + hPx / 2 - 2;
+    const shortName = item.name.length > 15 ? item.name.slice(0, 14) + '…' : item.name;
+    const labelBaseY = isRearTall ? yPx + 24 : yPx + hPx / 2 - 2;
 
     return `
       <g>
-        <rect x="${xPx.toFixed(1)}" y="${yPx.toFixed(1)}" width="${wPx.toFixed(1)}" height="${hPx}" rx="8" fill="${fill}" stroke="#3e332c" stroke-width="1.4" opacity="0.96" />
-        <rect x="${xPx.toFixed(1)}" y="${yPx.toFixed(1)}" width="${wPx.toFixed(1)}" height="6" rx="3" fill="${topBar}" />
-        <text x="${(xPx + wPx / 2).toFixed(1)}" y="${labelBaseY.toFixed(1)}" text-anchor="middle" font-size="20">${escapeHtml(item.icon || '🍬')}</text>
-        <text x="${(xPx + wPx / 2).toFixed(1)}" y="${(labelBaseY + 18).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e1815" font-family="Plus Jakarta Sans, sans-serif">${escapeHtml(shortName)}</text>
+        <rect x="${xPx.toFixed(1)}" y="${yPx.toFixed(1)}" width="${wPx.toFixed(1)}" height="${hPx}" rx="7" fill="${fill}" stroke="#3e332c" stroke-width="1.3" opacity="0.96" />
+        <rect x="${xPx.toFixed(1)}" y="${yPx.toFixed(1)}" width="${wPx.toFixed(1)}" height="5" rx="2.5" fill="${topBar}" />
+        <text x="${(xPx + wPx / 2).toFixed(1)}" y="${labelBaseY.toFixed(1)}" text-anchor="middle" font-size="18">${escapeHtml(item.icon || '🍬')}</text>
+        <text x="${(xPx + wPx / 2).toFixed(1)}" y="${(labelBaseY + 15).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e1815" font-family="Plus Jakarta Sans, sans-serif">${escapeHtml(shortName)}</text>
+      </g>
+    `;
+  }).join('');
+
+  // Elementos en el suelo (izquierda, derecha y delante de la mesa)
+  const floorHeightMap = { bajo: 56, medio: 96, alto: 148 };
+  const floorItems = state.items.filter((it) => isFloorSurface(it.surface)).sort((a, b) => a.yCm - b.yCm);
+
+  const floorItemsSvg = floorItems.map((item) => {
+    const s = normalizeSurface(item.surface);
+    const wPx = clamp((item.widthCm / TABLE_WIDTH_CM) * tableWidthPx, 54, 150);
+    const hPx = floorHeightMap[item.heightLevel] || 96;
+    let cx = 70;
+    let baseY = floorBaseY;
+    if (s === 'floor-left') {
+      cx = clamp(24 + (item.xCm / FLOOR_SIDE_CM) * 96, 36, tableLeft - 24);
+      baseY = floorBaseY - 4 + (item.yCm / STAGE_DEPTH_CM) * 10;
+    } else if (s === 'floor-right') {
+      cx = clamp(tableLeft + tableWidthPx + 20 + (item.xCm / FLOOR_SIDE_CM) * 96, tableLeft + tableWidthPx + 24, 844);
+      baseY = floorBaseY - 4 + (item.yCm / STAGE_DEPTH_CM) * 10;
+    } else {
+      cx = cmToTableX(item.xCm);
+      baseY = floorBaseY + 6;
+    }
+    const xPx = cx - wPx / 2;
+    const yPx = baseY - hPx;
+    const shortName = item.name.length > 15 ? item.name.slice(0, 14) + '…' : item.name;
+
+    return `
+      <g>
+        <rect x="${xPx.toFixed(1)}" y="${yPx.toFixed(1)}" width="${wPx.toFixed(1)}" height="${hPx}" rx="8" fill="#fbf3e4" stroke="#6d4723" stroke-width="1.6" opacity="0.97" />
+        <rect x="${xPx.toFixed(1)}" y="${yPx.toFixed(1)}" width="${wPx.toFixed(1)}" height="6" rx="3" fill="#6d4723" />
+        <text x="${cx.toFixed(1)}" y="${(yPx + hPx / 2 - 2).toFixed(1)}" text-anchor="middle" font-size="19">${escapeHtml(item.icon || '🧳')}</text>
+        <text x="${cx.toFixed(1)}" y="${(yPx + hPx / 2 + 15).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#472c12" font-family="Plus Jakarta Sans, sans-serif">${escapeHtml(shortName)}</text>
       </g>
     `;
   }).join('');
 
   svg.innerHTML = `
-    <!-- Moldura de pared -->
+    <defs>
+      <pattern id="brickPattern" width="28" height="14" patternUnits="userSpaceOnUse">
+        <rect width="28" height="14" fill="#8f4a37" />
+        <rect x="0" y="0" width="27" height="6" fill="#9c513c" stroke="#c8b8a4" stroke-width="1.2" />
+        <rect x="-14" y="7" width="27" height="6" fill="#864331" stroke="#c8b8a4" stroke-width="1.2" />
+        <rect x="14" y="7" width="27" height="6" fill="#944b37" stroke="#c8b8a4" stroke-width="1.2" />
+      </pattern>
+      <clipPath id="archBackdropClip">
+        <path d="M ${archLeftX} ${tableTopY} A ${archRx} ${archRy} 0 0 1 ${archRightX} ${tableTopY} Z" />
+      </clipPath>
+    </defs>
+
+    <!-- Pared y suelo -->
     <rect x="0" y="0" width="880" height="330" fill="#efe7da" />
     <line x1="0" y1="245" x2="880" y2="245" stroke="#dfd4c2" stroke-width="4" />
-    <!-- Suelo madera -->
     <rect x="0" y="330" width="880" height="150" fill="#c7b299" />
+
+    <!-- Fondo de ladrillos Andén 9 3/4 colgado del arco -->
+    <g clip-path="url(#archBackdropClip)">
+      <rect x="${archLeftX}" y="${tableTopY - archRy - 10}" width="${archRightX - archLeftX}" height="${archRy + 14}" fill="url(#brickPattern)" />
+      <circle cx="${archCenterX}" cy="${tableTopY - 150}" r="30" fill="#f7f2e7" stroke="#1b1614" stroke-width="3.5" />
+      <text x="${archCenterX}" y="${tableTopY - 141}" text-anchor="middle" font-size="24" font-weight="800" fill="#1b1614" font-family="Cormorant Garamond, Georgia, serif">9 ¾</text>
+    </g>
 
     <!-- Arco de globos anclado a la mesa -->
     ${balloonsSvg}
-    <!-- Pinzas / Bases ancladas sobre la mesa (NO al suelo) -->
-    <rect x="${(archLeftX - 10).toFixed(1)}" y="${tableTopY - 6}" width="20" height="8" rx="2" fill="#161413" />
-    <rect x="${(archRightX - 10).toFixed(1)}" y="${tableTopY - 6}" width="20" height="8" rx="2" fill="#161413" />
+    <rect x="${(archLeftX - 9).toFixed(1)}" y="${tableTopY - 6}" width="18" height="8" rx="2" fill="#161413" />
+    <rect x="${(archRightX - 9).toFixed(1)}" y="${tableTopY - 6}" width="18" height="8" rx="2" fill="#161413" />
 
     <!-- Mesa 2,20 m con mantel terciopelo rojo hasta el suelo -->
-    <rect x="${tableLeft}" y="${tableTopY}" width="${tableWidthPx}" height="${tableBottomY - tableTopY}" rx="4" fill="#78121f" />
+    <rect x="${tableLeft}" y="${tableTopY}" width="${tableWidthPx}" height="${floorBaseY - tableTopY}" rx="4" fill="#78121f" />
     <rect x="${tableLeft}" y="${tableTopY}" width="${tableWidthPx}" height="12" fill="#9a1d2c" />
-    <!-- Caída lateral del camino dorado longitudinal -->
-    <polygon points="${tableLeft},${tableTopY + 4} ${tableLeft - 8},${tableTopY + 75} ${tableLeft},${tableTopY + 78}" fill="#d8b253" />
-    <polygon points="${tableLeft + tableWidthPx},${tableTopY + 4} ${tableLeft + tableWidthPx + 8},${tableTopY + 75} ${tableLeft + tableWidthPx},${tableTopY + 78}" fill="#d8b253" />
-    <!-- Borde sutil del camino dorado longitudinal -->
+    <polygon points="${tableLeft},${tableTopY + 4} ${tableLeft - 8},${tableTopY + 72} ${tableLeft},${tableTopY + 75}" fill="#d8b253" />
+    <polygon points="${tableLeft + tableWidthPx},${tableTopY + 4} ${tableLeft + tableWidthPx + 8},${tableTopY + 72} ${tableLeft + tableWidthPx},${tableTopY + 75}" fill="#d8b253" />
     <rect x="${tableLeft + 4}" y="${tableTopY + 3}" width="${tableWidthPx - 8}" height="5" fill="#e6c873" opacity="0.9" />
 
-    <!-- Elementos colocados por Tamara -->
-    ${itemsSvg}
+    <!-- Elementos sobre la mesa -->
+    ${tableItemsSvg}
+    <!-- Elementos sobre el suelo (izquierda, derecha y delante) -->
+    ${floorItemsSvg}
 
     <!-- Cotas reales -->
-    <line x1="${tableLeft}" y1="468" x2="${tableLeft + tableWidthPx}" y2="468" stroke="#4a3e35" stroke-width="1.2" />
-    <text x="${archCenterX}" y="464" text-anchor="middle" font-size="12" font-weight="700" fill="#3a2f28" font-family="Plus Jakarta Sans, sans-serif">Mesa real: 2,20 m · Arco centrado anclado a la mesa (~1,36 m)</text>
+    <text x="70" y="470" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b3d1e" font-family="Plus Jakarta Sans, sans-serif">🪵 Suelo izq.</text>
+    <text x="${archCenterX}" y="470" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3a2f28" font-family="Plus Jakarta Sans, sans-serif">Mesa 2,20 m + Suelo delante · Fondo ladrillos 9 ¾</text>
+    <text x="810" y="470" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b3d1e" font-family="Plus Jakarta Sans, sans-serif">🪵 Suelo der.</text>
   `;
 }
 
 /* ==========================================================================
-   Formulario: Añadir / Editar / Presets Rápidos
+   Formulario: Selector de Superficie (Mesa / Suelo) + Añadir / Editar / Presets
    ========================================================================== */
+
+function populateZoneSelectsForSurface(surface) {
+  const s = normalizeSurface(surface);
+  const selX = document.getElementById('itemZoneX');
+  const selY = document.getElementById('itemZoneY');
+  const lblX = document.getElementById('labelZoneX');
+  const lblY = document.getElementById('labelZoneY');
+  if (!selX || !selY) return;
+
+  if (s === 'table') {
+    lblX.textContent = 'Zona horizontal (2,20 m)';
+    lblY.textContent = 'Profundidad (1,00 m)';
+    selX.innerHTML = `
+      <option value="far-left">Extremo izq. (fuera del arco)</option>
+      <option value="mid-left">Izquierda (bajo el arco)</option>
+      <option value="center" selected>Centro exacto</option>
+      <option value="mid-right">Derecha (bajo el arco)</option>
+      <option value="far-right">Extremo der. (fuera del arco)</option>
+    `;
+    selY.innerHTML = `
+      <option value="back">Atrás (junto al arco 9 ¾)</option>
+      <option value="middle" selected>Medio (sobre camino dorado)</option>
+      <option value="front">Delante (frente de mesa)</option>
+    `;
+  } else if (s === 'floor-front') {
+    lblX.textContent = 'Posición delante de la mesa';
+    lblY.textContent = 'Separación del mantel';
+    selX.innerHTML = `
+      <option value="front-left">Delante a la izquierda</option>
+      <option value="front-center" selected>Delante en el centro</option>
+      <option value="front-right">Delante a la derecha</option>
+    `;
+    selY.innerHTML = `
+      <option value="near" selected>Pegado al mantel rojo</option>
+      <option value="far">Un poco adelantado</option>
+    `;
+  } else {
+    lblX.textContent = s === 'floor-left' ? 'Distancia al lado izq.' : 'Distancia al lado der.';
+    lblY.textContent = 'Posición en el suelo';
+    selX.innerHTML = `
+      <option value="inner" selected>Pegado a la mesa</option>
+      <option value="outer">Más abierto hacia fuera</option>
+    `;
+    selY.innerHTML = `
+      <option value="side-back">Atrás (junto a la pared)</option>
+      <option value="side-mid" selected>A la altura de la mesa</option>
+      <option value="side-front">Esquina delantera</option>
+    `;
+  }
+}
+
+function setFormSurface(surface, updateReadout = true) {
+  formSurface = normalizeSurface(surface);
+  document.querySelectorAll('.surface-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.surface === formSurface);
+  });
+  populateZoneSelectsForSurface(formSurface);
+  if (updateReadout) {
+    syncFormCoordsFromZone();
+  }
+}
 
 function renderIconPicker() {
   const container = document.getElementById('iconPicker');
@@ -1353,21 +1677,27 @@ function renderPresetChips() {
 function syncFormCoordsFromZone() {
   const zx = document.getElementById('itemZoneX').value;
   const zy = document.getElementById('itemZoneY').value;
-  const { xCm, yCm } = coordsFromZoneKeys(zx, zy);
+  const { xCm, yCm } = coordsFromZoneKeys(zx, zy, formSurface);
   document.getElementById('dragReadout').textContent =
-    `Zona elegida: ${describeShortZoneX(xCm)} · ${describeShortZoneY(yCm)}`;
+    `Zona elegida: ${describeItemLocationShort({ surface: formSurface, xCm, yCm })}`;
 }
 
 function addPresetItem(index) {
   const preset = QUICK_PRESETS[index];
   if (!preset) return;
-  // Ligero desplazamiento si ya existe algo muy cerca
+  const surface = normalizeSurface(preset.surface);
   let x = preset.xCm;
   let y = preset.yCm;
-  const collision = state.items.some((it) => Math.abs(it.xCm - x) < 12 && Math.abs(it.yCm - y) < 12);
+  const collision = state.items.some((it) => normalizeSurface(it.surface) === surface && Math.abs(it.xCm - x) < 12 && Math.abs(it.yCm - y) < 12);
   if (collision) {
-    x = clamp(x + 14, 18, 202);
-    y = clamp(y + 10, 22, 86);
+    if (surface === 'table') {
+      x = clamp(x + 14, 18, 202);
+      y = clamp(y + 10, 22, 86);
+    } else if (surface === 'floor-front') {
+      x = clamp(x + 24, 24, 196);
+    } else {
+      y = clamp(y + 22, 22, STAGE_DEPTH_CM - 20);
+    }
   }
 
   const newItem = {
@@ -1375,6 +1705,7 @@ function addPresetItem(index) {
     name: preset.name,
     description: preset.description,
     icon: preset.icon,
+    surface,
     xCm: x,
     yCm: y,
     widthCm: preset.widthCm,
@@ -1391,7 +1722,7 @@ function addPresetItem(index) {
   selectedItemId = newItem.id;
   saveState(true);
   renderAll();
-  showToast(`${newItem.icon} Añadido «${newItem.name}». Puedes arrastrarlo en el plano.`);
+  showToast(`${newItem.icon} Añadido «${newItem.name}» (${describeSurfaceBadge(surface)}). Puedes arrastrarlo en el plano.`);
 }
 
 function handleSaveElement(event) {
@@ -1403,8 +1734,8 @@ function handleSaveElement(event) {
   const zx = document.getElementById('itemZoneX').value;
   const zy = document.getElementById('itemZoneY').value;
   const heightLevel = document.getElementById('itemHeight').value;
-  const widthCm = clamp(Number(document.getElementById('itemWidthCm').value) || 30, 10, 140);
-  const depthCm = clamp(Number(document.getElementById('itemDepthCm').value) || 25, 10, 80);
+  const widthCm = clamp(Number(document.getElementById('itemWidthCm').value) || 30, 10, 160);
+  const depthCm = clamp(Number(document.getElementById('itemDepthCm').value) || 25, 10, 100);
   const qty = Math.max(1, parseInt(document.getElementById('itemQty').value, 10) || 1);
   const rawPrice = document.getElementById('itemPrice').value;
   const price = rawPrice === '' ? 0 : Math.max(0, parseFloat(rawPrice) || 0);
@@ -1413,9 +1744,11 @@ function handleSaveElement(event) {
   if (editingItemId) {
     const existing = state.items.find((it) => it.id === editingItemId);
     if (existing) {
-      const oldZone = zoneKeysFromCoords(existing.xCm, existing.yCm);
-      if (oldZone.zx !== zx || oldZone.zy !== zy) {
-        const coords = coordsFromZoneKeys(zx, zy);
+      const oldSurface = normalizeSurface(existing.surface);
+      const oldZone = zoneKeysFromCoords(existing.xCm, existing.yCm, oldSurface);
+      if (oldSurface !== formSurface || oldZone.zx !== zx || oldZone.zy !== zy) {
+        const coords = coordsFromZoneKeys(zx, zy, formSurface);
+        existing.surface = formSurface;
         existing.xCm = coords.xCm;
         existing.yCm = coords.yCm;
       }
@@ -1432,17 +1765,30 @@ function handleSaveElement(event) {
     showToast(`Cambios guardados en «${name}»`);
     cancelEditItem(false);
   } else {
-    const coords = coordsFromZoneKeys(zx, zy);
-    // Evitar solape exacto si añaden varios en la misma zona
-    const nearCount = state.items.filter((it) => Math.abs(it.xCm - coords.xCm) < 14 && Math.abs(it.yCm - coords.yCm) < 12).length;
-    const xCm = clamp(coords.xCm + (nearCount % 2 === 0 ? 1 : -1) * nearCount * 10, 18, 202);
-    const yCm = clamp(coords.yCm + (nearCount > 0 ? 6 : 0), 22, 86);
+    const coords = coordsFromZoneKeys(zx, zy, formSurface);
+    const nearCount = state.items.filter(
+      (it) => normalizeSurface(it.surface) === formSurface && Math.abs(it.xCm - coords.xCm) < 14 && Math.abs(it.yCm - coords.yCm) < 14
+    ).length;
+
+    let xCm = coords.xCm;
+    let yCm = coords.yCm;
+    if (nearCount > 0) {
+      if (formSurface === 'table') {
+        xCm = clamp(coords.xCm + (nearCount % 2 === 0 ? 1 : -1) * nearCount * 10, 18, 202);
+        yCm = clamp(coords.yCm + 6, 22, 86);
+      } else if (formSurface === 'floor-front') {
+        xCm = clamp(coords.xCm + (nearCount % 2 === 0 ? 1 : -1) * nearCount * 18, 20, 200);
+      } else {
+        yCm = clamp(coords.yCm + (nearCount % 2 === 0 ? 1 : -1) * nearCount * 18, 20, STAGE_DEPTH_CM - 20);
+      }
+    }
 
     const newItem = {
       id: 'item_' + Date.now() + '_' + Math.floor(Math.random() * 999),
       name,
       description,
       icon: selectedIcon,
+      surface: formSurface,
       xCm,
       yCm,
       widthCm,
@@ -1458,7 +1804,7 @@ function handleSaveElement(event) {
     state.items.push(newItem);
     selectedItemId = newItem.id;
     resetElementForm();
-    showToast(`${newItem.icon} «${newItem.name}» colocado en la mesa`);
+    showToast(`${newItem.icon} «${newItem.name}» colocado en ${describeSurfaceBadge(formSurface)}`);
   }
 
   saveState(true);
@@ -1496,7 +1842,9 @@ function startEditItem(id) {
   selectedIcon = item.icon || ICON_OPTIONS[0];
   renderIconPicker();
 
-  const { zx, zy } = zoneKeysFromCoords(item.xCm, item.yCm);
+  const surf = normalizeSurface(item.surface);
+  setFormSurface(surf, false);
+  const { zx, zy } = zoneKeysFromCoords(item.xCm, item.yCm, surf);
   document.getElementById('itemName').value = item.name;
   document.getElementById('itemDesc').value = item.description || '';
   document.getElementById('itemZoneX').value = zx;
@@ -1523,7 +1871,7 @@ function startEditItem(id) {
 function cancelEditItem(rerender = true) {
   editingItemId = null;
   document.getElementById('composerTitle').textContent = 'Añadir elemento';
-  document.getElementById('btnSubmitElement').textContent = '+ Colocar en la mesa';
+  document.getElementById('btnSubmitElement').textContent = '+ Colocar en el plano';
   document.getElementById('btnCancelEdit').classList.add('hidden');
   resetElementForm();
   if (rerender) {
@@ -1537,14 +1885,22 @@ function duplicateItem(id) {
   if (!src) return;
   const copy = JSON.parse(JSON.stringify(src));
   copy.id = 'item_' + Date.now() + '_' + Math.floor(Math.random() * 999);
-  // Espejar si está a un lado para lograr simetría rápida
-  const mirroredX = TABLE_WIDTH_CM - src.xCm;
-  copy.xCm = Math.abs(mirroredX - src.xCm) > 20 ? mirroredX : clamp(src.xCm + 22, 18, 202);
+  const surf = normalizeSurface(src.surface);
+  if (surf === 'floor-left') {
+    copy.surface = 'floor-right';
+    copy.xCm = FLOOR_SIDE_CM - src.xCm;
+  } else if (surf === 'floor-right') {
+    copy.surface = 'floor-left';
+    copy.xCm = FLOOR_SIDE_CM - src.xCm;
+  } else {
+    const mirroredX = TABLE_WIDTH_CM - src.xCm;
+    copy.xCm = Math.abs(mirroredX - src.xCm) > 20 ? mirroredX : clamp(src.xCm + 22, 18, 202);
+  }
   state.items.push(copy);
   selectedItemId = copy.id;
   saveState(true);
   renderAll();
-  showToast(`Duplicado «${copy.name}» al otro lado de la mesa`);
+  showToast(`Duplicado «${copy.name}» en espejo al otro lado`);
 }
 
 function deleteItem(id) {
@@ -1582,6 +1938,14 @@ function voteElement(id, vote) {
    Renderizado de Lista de Elementos, Compras y Opinión de Lucía
    ========================================================================== */
 
+function setItemsFilter(filter) {
+  itemsFilter = filter;
+  document.querySelectorAll('.list-filter-pill').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.filter === filter);
+  });
+  renderElementsList();
+}
+
 function renderElementsList() {
   const list = document.getElementById('elementsList');
   const countInline = document.getElementById('itemsCountInline');
@@ -1591,26 +1955,48 @@ function renderElementsList() {
   countInline.textContent = String(state.items.length);
   clearBtn.classList.toggle('hidden', state.items.length === 0);
 
+  const indexed = state.items.map((item, idx) => ({ item, idx }));
+  const filtered = indexed.filter(({ item }) => {
+    if (itemsFilter === 'table') return !isFloorSurface(item.surface);
+    if (itemsFilter === 'floor') return isFloorSurface(item.surface);
+    return true;
+  });
+
   if (state.items.length === 0) {
     list.innerHTML = `
       <div style="padding:1.25rem;border:1px dashed var(--border-strong);border-radius:12px;text-align:center;color:var(--ink-secondary);font-size:0.86rem;">
-        Todavía no has añadido ningún elemento extra sobre la mesa base.<br>
-        Usa el formulario de la derecha o toca cualquiera de las <strong>ideas rápidas</strong> para empezar.
+        Todavía no has añadido ningún elemento.<br>
+        Usa el formulario de la derecha para colocar elementos sobre la mesa o en el suelo alrededor.
       </div>
     `;
     return;
   }
 
-  list.innerHTML = state.items.map((item, idx) => {
+  if (filtered.length === 0) {
+    list.innerHTML = `
+      <div style="padding:1.1rem;border:1px dashed var(--border-strong);border-radius:12px;text-align:center;color:var(--ink-secondary);font-size:0.84rem;">
+        ${itemsFilter === 'floor'
+          ? 'Todavía no hay ningún elemento en el suelo. Elige <strong>🪵 Suelo izq.</strong>, <strong>🪵 Suelo delante</strong> o <strong>🪵 Suelo der.</strong> a la derecha (o arrastra una pieza fuera de la mesa).'
+          : 'No hay elementos en esta zona todavía.'}
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = filtered.map(({ item, idx }) => {
     const selectedClass = item.id === selectedItemId ? 'selected' : '';
     const loveActive = item.luciaVote === 'love' ? 'active-love' : '';
     const changeActive = item.luciaVote === 'change' ? 'active-change' : '';
     const priceTag = item.price ? `<span class="meta-tag">${formatEuro(item.price)}</span>` : '';
+    const onFloor = isFloorSurface(item.surface);
+    const surfaceTag = onFloor
+      ? `<span class="meta-tag floor-tag">${describeSurfaceBadge(item.surface)}</span>`
+      : `<span class="meta-tag">🟥 Mesa</span>`;
 
     return `
       <div id="el-card-${item.id}" class="element-card ${selectedClass}">
         <div class="element-num">
-          <span class="element-num-index">${idx + 1}</span>
+          <span class="element-num-index" style="${onFloor ? 'background:#6d4723;' : ''}">${idx + 1}</span>
           <span>${escapeHtml(item.icon || '🍬')}</span>
         </div>
 
@@ -1618,8 +2004,8 @@ function renderElementsList() {
           <div class="element-card-title">${escapeHtml(item.name)}</div>
           ${item.description ? `<div class="element-card-desc">${escapeHtml(item.description)}</div>` : ''}
           <div class="element-card-meta">
-            <span class="meta-tag">${describeShortZoneX(item.xCm)}</span>
-            <span class="meta-tag">${describeShortZoneY(item.yCm)}</span>
+            ${surfaceTag}
+            <span class="meta-tag">${escapeHtml(describeItemLocationShort(item))}</span>
             <span class="meta-tag">${describeShortHeight(item.heightLevel)} · ${item.widthCm}×${item.depthCm} cm</span>
             ${item.qty > 1 ? `<span class="meta-tag">×${item.qty} uds</span>` : ''}
             ${priceTag}
@@ -1638,7 +2024,7 @@ function renderElementsList() {
         <div class="element-card-actions">
           <button type="button" class="btn btn-ghost btn-sm" onclick="startEditItem('${item.id}')" title="Editar elemento">✏️</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="duplicateItem('${item.id}')" title="Duplicar en espejo al otro lado">⧉</button>
-          <button type="button" class="btn btn-danger-ghost" onclick="deleteItem('${item.id}')" title="Quitar de la mesa">✕</button>
+          <button type="button" class="btn btn-danger-ghost" onclick="deleteItem('${item.id}')" title="Quitar elemento">✕</button>
         </div>
       </div>
     `;
@@ -1686,7 +2072,7 @@ function renderShoppingTab() {
             <input type="checkbox" class="shop-check" ${bought ? 'checked' : ''} onchange="toggleExtraBought('${item.id}', this.checked)" />
             <div>
               <div class="shop-name">${escapeHtml(item.icon || '🍬')} ${escapeHtml(item.name)} ${item.qty > 1 ? `(×${item.qty})` : ''}</div>
-              <div class="shop-detail">${escapeHtml(item.description || `${describeShortZoneX(item.xCm)} · ${describeShortZoneY(item.yCm)}`)}</div>
+              <div class="shop-detail">${escapeHtml(item.description || describeItemLocationShort(item))}</div>
             </div>
           </label>
           <div class="shop-row-right">
@@ -1883,39 +2269,51 @@ function buildGeminiMasterPrompt() {
 
   if (state.items.length === 0) {
     return (
-      `Edita la fotografía adjunta de nuestra mesa base de comunión (2,20 m de ancho × 1,00 m de fondo, mantel de terciopelo rojo hasta el suelo, camino de mesa longitudinal de tela dorada y arco de globos negro, rojo, dorado y blanco perla anclado directamente a la mesa y centrado sin llegar a las puntas).\n\n` +
-      `[Añade primero 1 o más elementos en el plano de la web para que aquí aparezca automáticamente la lista exacta con la posición de cada pieza.]`
+      `Edita la fotografía adjunta de nuestra mesa base de comunión (2,20 × 1,00 m, mantel de terciopelo rojo, camino dorado longitudinal, arco de globos negro/rojo/dorado/perla anclado centrado con fondo de ladrillos y logo Andén 9 ¾ colgado del interior del arco).\n\n` +
+      `[Añade primero 1 o más elementos en el plano (sobre la mesa o en el suelo alrededor) para que aquí aparezca la lista exacta con cada posición.]`
     );
   }
 
-  // Ordenar de atrás hacia delante y de izquierda a derecha para máxima claridad espacial
-  const sorted = [...state.items].sort((a, b) => {
-    const rowDiff = Math.round(a.yCm / 30) - Math.round(b.yCm / 30);
-    if (rowDiff !== 0) return rowDiff;
-    return a.xCm - b.xCm;
-  });
-
-  const listLines = sorted.map((it, idx) => {
-    const posX = describeHorizontalZone(it.xCm);
-    const posY = describeDepthZone(it.yCm);
-    const hDesc = describeHeight(it.heightLevel);
+  const formatGroup = (items) => items.map((it, idx) => {
+    const loc = describeItemLocationPrompt(it);
+    const hDesc = describeHeight(it.heightLevel, it.surface);
     const qtyStr = it.qty > 1 ? ` (cantidad: ${it.qty} unidades)` : '';
     const detailStr = it.description ? ` Detalle: ${it.description}.` : '';
-    return `${idx + 1}. ${it.name}${qtyStr} — Colocado ${posX}, ${posY}, con ${hDesc} (tamaño aprox. ${it.widthCm} cm de ancho).${detailStr}`;
+    return `${idx + 1}. ${it.name}${qtyStr} — ${loc}, con ${hDesc} (tamaño aprox. ${it.widthCm} cm de ancho).${detailStr}`;
   }).join('\n');
 
+  const tableItems = state.items
+    .filter((it) => normalizeSurface(it.surface) === 'table')
+    .sort((a, b) => (Math.round(a.yCm / 30) - Math.round(b.yCm / 30)) || (a.xCm - b.xCm));
+  const floorLeft = state.items.filter((it) => normalizeSurface(it.surface) === 'floor-left').sort((a, b) => a.yCm - b.yCm);
+  const floorFront = state.items.filter((it) => normalizeSurface(it.surface) === 'floor-front').sort((a, b) => a.xCm - b.xCm);
+  const floorRight = state.items.filter((it) => normalizeSurface(it.surface) === 'floor-right').sort((a, b) => a.yCm - b.yCm);
+
+  const sections = [];
+  if (tableItems.length) {
+    sections.push(`SOBRE LA MESA (2,20 m de largo × 1,00 m de fondo):\n${formatGroup(tableItems)}`);
+  }
+  if (floorLeft.length) {
+    sections.push(`EN EL SUELO AL LADO IZQUIERDO DE LA MESA:\n${formatGroup(floorLeft)}`);
+  }
+  if (floorFront.length) {
+    sections.push(`EN EL SUELO DELANTE DE LA MESA:\n${formatGroup(floorFront)}`);
+  }
+  if (floorRight.length) {
+    sections.push(`EN EL SUELO AL LADO DERECHO DE LA MESA:\n${formatGroup(floorRight)}`);
+  }
+
   const opening = startInfo.isBase
-    ? `Edita la fotografía adjunta de esta mesa de comunión añadiendo elementos encima de la mesa. ES FUNDAMENTAL conservar exactamente la misma mesa rectangular de 2,20 × 1,00 metros, el mismo mantel de terciopelo rojo, el mismo camino de mesa longitudinal de tela dorada, el mismo arco de globos negro, rojo, dorado y blanco perla anclado a la mesa centrado (sin tocar el suelo y sin llegar a las puntas de la mesa) y el mismo encuadre frontal del salón.`
-    : `Edita la fotografía adjunta manteniendo intactos la mesa base (2,20 × 1,00 m, mantel de terciopelo rojo, camino dorado longitudinal, arco de globos anclado centrado) y el salón, actualizando los elementos colocados sobre la mesa para que coincidan exactamente con esta distribución completa:`;
+    ? `Edita la fotografía adjunta de esta mesa de comunión añadiendo la decoración sobre la mesa y en el suelo alrededor. ES FUNDAMENTAL conservar exactamente la misma mesa rectangular de 2,20 × 1,00 m, el mantel de terciopelo rojo, el camino de mesa longitudinal dorado, el arco de globos negro/rojo/dorado/blanco perla anclado a la mesa centrado (sin tocar el suelo y sin llegar a las puntas) y colgar en el interior del arco un fondo de ladrillos estilo Harry Potter con el logo circular «9 ¾» centrado.`
+    : `Edita la fotografía adjunta manteniendo intactos la mesa base (2,20 × 1,00 m, mantel terciopelo rojo, camino dorado longitudinal, arco de globos anclado centrado con el fondo de ladrillos y el logo circular «9 ¾») y el salón, actualizando los elementos sobre la mesa y el suelo para que coincidan con esta distribución exacta:`;
 
   return (
     `${opening}\n\n` +
-    `ELEMENTOS A COLOCAR SOBRE LA MESA (respetando sus proporciones reales sobre una mesa de 2,20 m de largo × 1,00 m de fondo):\n` +
-    `${listLines}\n\n` +
+    `${sections.join('\n\n')}\n\n` +
     `REGLAS DE FOTORREALISMO:\n` +
     `- ${moodLine}\n` +
-    `- Fotografía real de evento tomada con cámara réflex profesional, vista frontal ligeramente elevada mostrando la mesa entera de punta a punta.\n` +
-    `- Todos los objetos deben apoyar con peso real sobre el terciopelo rojo o el camino dorado, con sombras suaves naturales y reflejos coherentes.\n` +
+    `- Fotografía real de evento tomada con cámara réflex profesional, vista frontal completa mostrando la mesa entera, el arco con el fondo de ladrillos 9 ¾ y el suelo de madera alrededor (lados izquierdo, derecho y delante).\n` +
+    `- Todos los objetos deben apoyar con peso real y sombras suaves naturales tanto sobre la mesa como sobre el suelo de madera.\n` +
     `- Si hay carteles o letreros, escribe el texto nítido y bien escrito en español sin faltas.\n` +
     `- No cambies el tamaño ni la posición del arco de globos anclado a la mesa.`
   );
@@ -2155,6 +2553,7 @@ async function bootstrapApp() {
   initStaticArchBalloons();
   renderIconPicker();
   renderPresetChips();
+  setFormSurface('table', false);
   initCompareSlider();
   initTableCanvasClickToPlace();
   initDropzone();

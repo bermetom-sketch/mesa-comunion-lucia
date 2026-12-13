@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237a1420'/%3E%3Crect x='8' y='26' width='48' height='12' rx='3' fill='%23e6c873'/%3E%3Ccircle cx='32' cy='18' r='6' fill='%23fdfbf7'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
 
@@ -67,11 +67,11 @@
             <div class="hero-specs">
               <span><strong>2,20 × 1,00 m</strong></span>
               <span class="spec-sep" aria-hidden="true">•</span>
-              <span>Terciopelo rojo</span>
+              <span>Terciopelo rojo y camino dorado</span>
               <span class="spec-sep" aria-hidden="true">•</span>
-              <span>Camino dorado longitudinal</span>
+              <span>Arco anclado + fondo ladrillos <strong>Andén 9 ¾</strong></span>
               <span class="spec-sep" aria-hidden="true">•</span>
-              <span>Arco anclado centrado (negro, rojo, dorado y perla)</span>
+              <span>Mesa + Suelo (izq., frente y der.)</span>
             </div>
           </div>
 
@@ -89,7 +89,7 @@
         <!-- VISOR PRINCIPAL CON COMPARADOR ANTES/DESPUÉS -->
         <div class="stage-wrap">
           <div id="stagePhotoBox" class="stage-photo-box">
-            <img id="stageMainImg" class="stage-img" src="assets/mesa-recreacion-v4.jpg" alt="Recreación realista de la mesa de comunión de 2,20 x 1,00 m" />
+            <img id="stageMainImg" class="stage-img" src="assets/mesa-recreacion-v5.jpg" alt="Recreación realista de la mesa de comunión de 2,20 x 1,00 m con fondo Andén 9 3/4" />
 
             <!-- Capa de comparación Antes / Después -->
             <div id="compareBeforeLayer" class="compare-before-layer hidden">
@@ -139,15 +139,15 @@
         </div>
       </article>
 
-      <!-- ÁREA DE TRABAJO: PLANO A ESCALA 2,20 × 1,00 m + AÑADIR ELEMENTOS -->
+      <!-- ÁREA DE TRABAJO: PLANO A ESCALA (MESA + SUELO ALREDEDOR) + AÑADIR ELEMENTOS -->
       <div class="workspace-grid">
 
         <!-- COLUMNA IZQUIERDA: PLANO INTERACTIVO + LISTA DE ELEMENTOS -->
         <div class="panel">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">Plano real de la mesa (2,20 × 1,00 m)</h2>
-              <p class="panel-subtitle">Arrastra cada elemento para colocarlo. Toca un punto libre para fijar dónde añadir el siguiente.</p>
+              <h2 class="panel-title">Plano real: Mesa (2,20 × 1,00 m) y Suelo</h2>
+              <p class="panel-subtitle">Arrastra cada elemento por la mesa o hacia el suelo (izq., delante o der.). Toca cualquier zona para colocar ahí el siguiente.</p>
             </div>
             <div class="view-toggle" role="tablist" aria-label="Cambiar perspectiva del plano">
               <button id="viewBtnTop" type="button" class="view-toggle-btn active" onclick="setBlueprintView('top')">
@@ -159,76 +159,100 @@
             </div>
           </div>
 
-          <!-- VISTA CENITAL A ESCALA 220 × 100 cm -->
+          <!-- VISTA CENITAL UNIFICADA: SUELO IZQ. + MESA 220×100 + SUELO DER. + SUELO DELANTE -->
           <div id="blueprintTopWrap">
             <div class="ruler-top" aria-hidden="true">
+              <span>🪵 Suelo izq.</span>
               <span>0 cm</span>
-              <span>42 cm (arco)</span>
-              <span>110 cm (centro)</span>
-              <span>178 cm (arco)</span>
+              <span>Mesa 2,20 m (Arco 9 ¾)</span>
               <span>220 cm</span>
+              <span>Suelo der. 🪵</span>
             </div>
 
             <div class="blueprint-frame">
               <div class="ruler-left" aria-hidden="true">
                 <span>Fondo<br>0 cm</span>
-                <span>Centro<br>50 cm</span>
-                <span>Frente<br>100 cm</span>
+                <span>Mesa<br>100 cm</span>
+                <span>Suelo<br>delante</span>
               </div>
 
-              <div id="tableCanvas" class="table-canvas" aria-label="Mesa interactiva de 220 por 100 centímetros">
-                <div class="table-gold-runner" aria-hidden="true"></div>
-                <div class="arch-span-guide" aria-hidden="true"></div>
-
-                <!-- Arco de globos centrado anclado a la mesa -->
-                <div class="table-balloon-arch" aria-hidden="true">
-                  <span class="arch-clamp-marker" title="Anclaje izquierdo a mesa (cm 42)"></span>
-                  <div class="arch-balloons-line" id="topArchBalloons"></div>
-                  <span class="arch-clamp-marker" title="Anclaje derecho a mesa (cm 178)"></span>
+              <div id="tableCanvas" class="stage-blueprint-canvas" aria-label="Plano interactivo de la mesa de 220 por 100 centímetros y las zonas de suelo a izquierda, delante y derecha">
+                <!-- Zonas de suelo alrededor de la mesa -->
+                <div class="floor-zone-region floor-zone-left" aria-hidden="true">
+                  <span class="floor-zone-label">🪵 Suelo izq.</span>
+                </div>
+                <div class="floor-zone-region floor-zone-right" aria-hidden="true">
+                  <span class="floor-zone-label">🪵 Suelo der.</span>
+                </div>
+                <div class="floor-zone-region floor-zone-front" aria-hidden="true">
+                  <span class="floor-zone-label">🪵 Suelo delante de la mesa</span>
                 </div>
 
-                <div class="table-zone-captions" aria-hidden="true">
-                  <span>Izq. libre (42 cm)</span>
-                  <span>Bajo el arco centrado (136 cm)</span>
-                  <span>Der. libre (42 cm)</span>
+                <!-- Mesa base real 220 x 100 cm -->
+                <div class="table-surface-rect" aria-hidden="true">
+                  <div class="table-gold-runner"></div>
+                  <div class="arch-span-guide"></div>
+                  <div class="arch-brick-bar">
+                    <span class="arch-brick-tag">9 ¾</span>
+                  </div>
+
+                  <!-- Arco de globos centrado anclado a la mesa -->
+                  <div class="table-balloon-arch">
+                    <span class="arch-clamp-marker" title="Anclaje izquierdo a mesa (cm 42)"></span>
+                    <div class="arch-balloons-line" id="topArchBalloons"></div>
+                    <span class="arch-clamp-marker" title="Anclaje derecho a mesa (cm 178)"></span>
+                  </div>
+
+                  <div class="table-zone-captions">
+                    <span>Izq. libre</span>
+                    <span>Bajo arco 9 ¾</span>
+                    <span>Der. libre</span>
+                  </div>
                 </div>
 
                 <div id="tableEmptyHint" class="table-empty-hint">
-                  <span class="table-empty-hint-pill">Mesa vacía · Añade tu primer elemento a la derecha →</span>
+                  <span class="table-empty-hint-pill">Escenario vacío · Añade tu primer elemento a la derecha →</span>
                 </div>
 
-                <!-- Elementos colocados por Tamara -->
+                <!-- Elementos colocados por Tamara (mesa y suelo) -->
                 <div id="placedItemsLayer"></div>
               </div>
             </div>
           </div>
 
-          <!-- VISTA FRONTAL ESQUEMÁTICA (ALTURAS + ARCO ANCLADO) -->
+          <!-- VISTA FRONTAL ESQUEMÁTICA (ALTURAS + ARCO 9 ¾ + SUELO) -->
           <div id="blueprintFrontWrap" class="hidden">
             <div class="front-elevation-stage">
-              <svg id="frontElevationSvg" class="front-elevation-svg" viewBox="0 0 880 480" role="img" aria-label="Vista frontal esquemática de la mesa de 2,20 metros con arco anclado centrado"></svg>
+              <svg id="frontElevationSvg" class="front-elevation-svg" viewBox="0 0 880 480" role="img" aria-label="Vista frontal esquemática de la mesa de 2,20 metros con arco anclado, fondo Andén 9 3/4 y zonas de suelo"></svg>
             </div>
           </div>
 
           <div class="blueprint-footer">
             <div class="legend-row">
-              <span class="legend-item"><span class="legend-swatch" style="background:#7a1420"></span> Terciopelo rojo</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#7a1420"></span> Mesa (2,20×1 m)</span>
               <span class="legend-item"><span class="legend-swatch" style="background:#dfbc62"></span> Camino dorado</span>
-              <span class="legend-item"><span class="legend-swatch" style="background:#1c1b1b;border:1.5px solid #e2c275"></span> Anclaje arco</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#8b4332"></span> Fondo 9 ¾</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#cdb697;border:1px solid #8c6b48"></span> Suelo (izq./frente/der.)</span>
             </div>
-            <span id="dragReadout" class="drag-readout">Mesa: 220 × 100 cm</span>
+            <span id="dragReadout" class="drag-readout">Mesa + Suelo alrededor</span>
           </div>
 
-          <!-- ELEMENTOS AÑADIDOS EN LA MESA -->
+          <!-- ELEMENTOS AÑADIDOS -->
           <div class="elements-section">
-            <div class="panel-header" style="margin-bottom:0.7rem;">
+            <div class="panel-header" style="margin-bottom:0.55rem;">
               <div>
-                <h3 style="font-size:1.25rem;">Elementos sobre la mesa (<span id="itemsCountInline" class="tabular">0</span>)</h3>
-                <p id="roleHelperText" class="panel-subtitle">Añade elementos y pulsa «Recrear en Gemini Gratis» para ver la foto realista del conjunto.</p>
+                <h3 style="font-size:1.25rem;">Elementos colocados (<span id="itemsCountInline" class="tabular">0</span>)</h3>
+                <p id="roleHelperText" class="panel-subtitle">Añade elementos sobre la mesa o en el suelo alrededor y actualiza la recreación realista.</p>
               </div>
               <button id="btnClearItems" type="button" class="btn btn-danger-ghost hidden" onclick="clearAllElements()">
-                Vaciar mesa
+                Vaciar todo
               </button>
+            </div>
+
+            <div class="list-filter-pills" role="tablist" aria-label="Filtrar elementos por zona">
+              <button type="button" class="list-filter-pill active" data-filter="all" onclick="setItemsFilter('all')">Todos</button>
+              <button type="button" class="list-filter-pill" data-filter="table" onclick="setItemsFilter('table')">🟥 Sobre la mesa</button>
+              <button type="button" class="list-filter-pill" data-filter="floor" onclick="setItemsFilter('floor')">🪵 En el suelo</button>
             </div>
 
             <div id="elementsList" class="elements-list"></div>
@@ -240,7 +264,7 @@
           <div class="panel-header" style="margin-bottom:0.85rem;">
             <div>
               <h2 id="composerTitle" class="panel-title">Añadir elemento</h2>
-              <p class="panel-subtitle">Describe qué pondrá Tamara; la web prepara la posición exacta y las instrucciones para Gemini.</p>
+              <p class="panel-subtitle">Elige si va <strong>sobre la mesa</strong> o <strong>en el suelo</strong> (lados o delante) y descríbelo para la foto realista.</p>
             </div>
             <button id="btnCancelEdit" type="button" class="btn btn-ghost btn-sm hidden" onclick="cancelEditItem()">
               Cancelar
@@ -250,12 +274,30 @@
           <form id="elementForm" class="form-stack" onsubmit="handleSaveElement(event)">
             <div class="field">
               <label for="itemName">¿Qué elemento quieres añadir? *</label>
-              <input id="itemName" type="text" class="input" required placeholder="Ej: Torre de 3 pisos con Ferrero Rocher y alas doradas" />
+              <input id="itemName" type="text" class="input" required placeholder="Ej: Baúl antiguo de Hogwarts con maletas / Escoba Nimbus" />
             </div>
 
             <div class="field">
               <label for="itemDesc">Detalle visual para la foto realista (color, material, estilo)</label>
-              <textarea id="itemDesc" class="textarea" rows="2" placeholder="Ej: Soporte de madera oscura o dorado con 30 bombones dorados con alitas de papel oro"></textarea>
+              <textarea id="itemDesc" class="textarea" rows="2" placeholder="Ej: Baúl de madera oscura con correas de cuero, pegatinas de Hogwarts y una bufanda de Gryffindor asomando"></textarea>
+            </div>
+
+            <div class="field">
+              <label>¿Dónde va colocado?</label>
+              <div class="surface-picker" role="radiogroup" aria-label="Elegir zona mesa o suelo">
+                <button type="button" class="surface-btn active" data-surface="table" onclick="setFormSurface('table')">
+                  🟥 Sobre la mesa
+                </button>
+                <button type="button" class="surface-btn floor-opt" data-surface="floor-front" onclick="setFormSurface('floor-front')">
+                  🪵 Suelo delante
+                </button>
+                <button type="button" class="surface-btn floor-opt" data-surface="floor-left" onclick="setFormSurface('floor-left')">
+                  🪵 Suelo izq.
+                </button>
+                <button type="button" class="surface-btn floor-opt" data-surface="floor-right" onclick="setFormSurface('floor-right')">
+                  🪵 Suelo der.
+                </button>
+              </div>
             </div>
 
             <div class="field">
@@ -264,8 +306,8 @@
             </div>
 
             <div class="field-row-2">
-              <div class="field">
-                <label for="itemZoneX">Zona horizontal (2,20 m)</label>
+              <div class="field" id="fieldZoneXWrap">
+                <label id="labelZoneX" for="itemZoneX">Zona horizontal (2,20 m)</label>
                 <select id="itemZoneX" class="select" onchange="syncFormCoordsFromZone()">
                   <option value="far-left">Extremo izq. (fuera del arco)</option>
                   <option value="mid-left">Izquierda (bajo el arco)</option>
@@ -274,8 +316,8 @@
                   <option value="far-right">Extremo der. (fuera del arco)</option>
                 </select>
               </div>
-              <div class="field">
-                <label for="itemZoneY">Profundidad (1,00 m)</label>
+              <div class="field" id="fieldZoneYWrap">
+                <label id="labelZoneY" for="itemZoneY">Profundidad (1,00 m)</label>
                 <select id="itemZoneY" class="select" onchange="syncFormCoordsFromZone()">
                   <option value="back">Atrás (junto al arco)</option>
                   <option value="middle" selected>Medio (sobre camino dorado)</option>
@@ -288,18 +330,18 @@
               <div class="field">
                 <label for="itemHeight">Altura visual</label>
                 <select id="itemHeight" class="select">
-                  <option value="bajo">Al ras de mesa</option>
+                  <option value="bajo">Bajo / Ras</option>
                   <option value="medio" selected>Altura media</option>
-                  <option value="alto">Alto / Torre</option>
+                  <option value="alto">Alto / Grande</option>
                 </select>
               </div>
               <div class="field">
                 <label for="itemWidthCm">Ancho (cm)</label>
-                <input id="itemWidthCm" type="number" min="10" max="140" step="5" value="30" class="input tabular" />
+                <input id="itemWidthCm" type="number" min="10" max="160" step="5" value="30" class="input tabular" />
               </div>
               <div class="field">
                 <label for="itemDepthCm">Fondo (cm)</label>
-                <input id="itemDepthCm" type="number" min="10" max="80" step="5" value="25" class="input tabular" />
+                <input id="itemDepthCm" type="number" min="10" max="100" step="5" value="25" class="input tabular" />
               </div>
             </div>
 
@@ -321,7 +363,7 @@
 
             <div style="display:flex;gap:0.55rem;padding-top:0.2rem;">
               <button id="btnSubmitElement" type="submit" class="btn btn-primary" style="flex:1;">
-                + Colocar en la mesa
+                + Colocar en el plano
               </button>
               <button type="button" class="btn btn-gold" onclick="openGeminiStudio()" title="Generar instrucciones y abrir Gemini gratis">
                 ✨ Recrear
@@ -347,9 +389,9 @@
     <section id="tab-shopping" class="tab-section hidden">
       <div class="budget-summary-bar">
         <div class="metric-tile">
-          <div class="metric-label">Elementos en la mesa</div>
+          <div class="metric-label">Elementos colocados</div>
           <div id="shopMetricTotalItems" class="metric-value">0</div>
-          <div class="metric-sub">Más los 3 elementos de la base</div>
+          <div class="metric-sub">Más los 4 elementos de la base</div>
         </div>
         <div class="metric-tile">
           <div class="metric-label">Listos / Comprados</div>
@@ -557,6 +599,6 @@
   <!-- NOTIFICACIÓN TOAST -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
