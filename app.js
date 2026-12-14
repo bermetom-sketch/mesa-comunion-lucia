@@ -82,6 +82,15 @@ const OFFICIAL_RENDERS = [
     src: 'assets/mesa-recreacion-v8.jpg',
     label: 'Recreación 8 (Suelo der.)',
     subtitle: 'Cesta de Mandrágora movida al suelo derecho junto a paquetes Correo Búho y caballete',
+    createdAt: '14/12 · v8',
+    itemCount: 17,
+    isOfficial: true
+  },
+  {
+    id: 'official_v9',
+    src: 'assets/mesa-recreacion-v9.jpg',
+    label: 'Recreación 9 (Columna der.)',
+    subtitle: 'Caballete detrás, cajas Correo Búho en medio y cesta de Mandrágora delante · Mantel libre',
     createdAt: '14/12 · Oficial',
     itemCount: 17,
     isOfficial: true
@@ -306,7 +315,7 @@ const PhotoStore = (() => {
 
 const DEFAULT_STATE = {
   v: 3,
-  updatedTs: 1797274076814,
+  updatedTs: 1797274609016,
   lastAuthor: 'Tamara',
   activeRole: 'Tamara',
   activeTab: 'designer',
@@ -369,7 +378,7 @@ const DEFAULT_STATE = {
       description: 'Tarro de plástico transparente de dos alturas. Con candy canes en el primer piso y palitos de pica pica en el centro. Tiene un logo de honeydukes',
       icon: '🧁',
       surface: 'table',
-      xCm: 197, yCm: 49, widthCm: 25, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      xCm: 199, yCm: 54, widthCm: 25, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
     {
@@ -450,7 +459,7 @@ const DEFAULT_STATE = {
       description: 'Caballete madera clara. En el cuadro que ponga " comunión de Lucía " y una imagen de harry potter versión dibujo animado.',
       icon: '🪧',
       surface: 'floor-right',
-      xCm: 33, yCm: 54, widthCm: 30, depthCm: 25, heightLevel: 'alto', qty: 1, price: 0,
+      xCm: 36, yCm: 53, widthCm: 30, depthCm: 25, heightLevel: 'alto', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
     {
@@ -459,7 +468,7 @@ const DEFAULT_STATE = {
       description: 'Un par de paquetes grandes envueltos como la mensajería de búhos de harry potter. Sobre los paquetes una bufanda de griffindor cayendo en cascada y sobre ella el sombrero seleccionador.',
       icon: '🎁',
       surface: 'floor-right',
-      xCm: 55, yCm: 85, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      xCm: 37, yCm: 87, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
     {
@@ -468,7 +477,7 @@ const DEFAULT_STATE = {
       description: 'Cesta de mimbre llena de plantas ( eucalipto helechos..) y en medio encima de las plantas un peluche de mandragora',
       icon: '🪴',
       surface: 'floor-right',
-      xCm: 22, yCm: 115, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      xCm: 35, yCm: 121, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     }
   ],
@@ -501,6 +510,8 @@ let itemsFilter = 'all';
 let compareEnabled = false;
 let comparePct = 50;
 let dragState = null;
+let blueprintLocked = true;
+let lastMoveUndo = null;
 let cloudPushTimer = null;
 let liveEventSource = null;
 let lastPushedSig = '';
@@ -1142,6 +1153,7 @@ function manualSyncNow() {
 
 function setActiveRole(role) {
   state.activeRole = role;
+  if (role === 'Lucía') setBlueprintLocked(true, true);
   saveState(false);
   renderHeaderRole();
   renderElementsList();
@@ -1652,12 +1664,114 @@ function renderBlueprintItems() {
   if (state.blueprintView === 'front') renderFrontElevationSvg();
 }
 
+function applyBlueprintLockUI() {
+  const bar = document.getElementById('blueprintLockBar');
+  const badge = document.getElementById('blueprintLockBadge');
+  const hint = document.getElementById('blueprintLockHint');
+  const btnToggle = document.getElementById('btnToggleMapLock');
+  const btnUndo = document.getElementById('btnUndoMove');
+  const canvas = document.getElementById('tableCanvas');
+
+  if (bar) {
+    bar.classList.toggle('is-locked', blueprintLocked);
+    bar.classList.toggle('is-unlocked', !blueprintLocked);
+  }
+  if (canvas) {
+    canvas.classList.toggle('is-locked', blueprintLocked);
+    canvas.classList.toggle('is-unlocked', !blueprintLocked);
+  }
+  if (badge) {
+    badge.textContent = blueprintLocked ? '🔒 Plano bloqueado' : '✋ Modo mover activo';
+  }
+  if (hint) {
+    hint.textContent = blueprintLocked
+      ? 'Seguro al bajar con el dedo'
+      : 'Arrastra las piezas y vuelve a bloquear al terminar';
+  }
+  if (btnToggle) {
+    btnToggle.textContent = blueprintLocked ? '🔓 Mover objetos' : '🔒 Bloquear plano';
+    btnToggle.classList.toggle('btn-gold', blueprintLocked);
+    btnToggle.classList.toggle('btn-primary', !blueprintLocked);
+  }
+  if (btnUndo) {
+    btnUndo.classList.toggle('hidden', !lastMoveUndo);
+    if (lastMoveUndo) {
+      btnUndo.title = `Deshacer último movimiento de «${lastMoveUndo.name}»`;
+    }
+  }
+}
+
+function setBlueprintLocked(locked, silent = false) {
+  blueprintLocked = Boolean(locked);
+  if (blueprintLocked && dragState) {
+    dragState.el.classList.remove('dragging');
+    dragState = null;
+  }
+  applyBlueprintLockUI();
+  if (!silent) {
+    showToast(
+      blueprintLocked
+        ? '🔒 Plano bloqueado: ya puedes bajar por la web sin mover nada'
+        : '✋ Plano desbloqueado: ya puedes arrastrar objetos (y deshacer si te equivocas)'
+    );
+  }
+}
+
+function toggleBlueprintLock() {
+  setBlueprintLocked(!blueprintLocked, false);
+}
+
+function undoLastBlueprintMove() {
+  if (!lastMoveUndo) return;
+  const target = state.items.find((it) => it.id === lastMoveUndo.id);
+  const undoName = lastMoveUndo.name;
+  if (target) {
+    target.surface = lastMoveUndo.surface;
+    target.xCm = lastMoveUndo.xCm;
+    target.yCm = lastMoveUndo.yCm;
+    lastMoveUndo = null;
+    applyBlueprintLockUI();
+    saveState(true);
+    renderElementsList();
+    renderBlueprintItems();
+    const readout = document.getElementById('dragReadout');
+    if (readout) {
+      readout.textContent = `↩️ ${target.name}: devuelto a ${describeItemLocationShort(target)}`;
+    }
+    showToast(`↩️ «${undoName}» devuelto a su sitio anterior`);
+  } else {
+    lastMoveUndo = null;
+    applyBlueprintLockUI();
+  }
+}
+
 function bindBlueprintDragEvents() {
   const canvas = document.getElementById('tableCanvas');
   if (!canvas) return;
 
+  const DRAG_THRESHOLD_PX = 8;
+
   canvas.querySelectorAll('.placed-item').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      if (!blueprintLocked) return;
+      e.stopPropagation();
+      const id = el.dataset.itemId;
+      const item = state.items.find((it) => it.id === id);
+      if (!item) return;
+
+      selectedItemId = id;
+      canvas.querySelectorAll('.placed-item.selected').forEach((n) => n.classList.remove('selected'));
+      el.classList.add('selected');
+      const readout = document.getElementById('dragReadout');
+      if (readout) {
+        readout.textContent = `🔒 ${item.name} (${describeItemLocationShort(item)}) · Pulsa «Mover objetos» para moverlo`;
+      }
+    });
+
     el.addEventListener('pointerdown', (e) => {
+      // Mientras el plano esté bloqueado no interceptamos pointerdown para no frenar el scroll táctil
+      if (blueprintLocked) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
       e.stopPropagation();
       const id = el.dataset.itemId;
       const item = state.items.find((it) => it.id === id);
@@ -1671,17 +1785,26 @@ function bindBlueprintDragEvents() {
         rect,
         startX: e.clientX,
         startY: e.clientY,
+        startPos: {
+          surface: item.surface || 'table',
+          xCm: item.xCm,
+          yCm: item.yCm
+        },
         moved: false
       };
-      el.classList.add('dragging');
-      el.setPointerCapture(e.pointerId);
+      try {
+        el.setPointerCapture(e.pointerId);
+      } catch (_) {}
     });
 
     el.addEventListener('pointermove', (e) => {
-      if (!dragState || dragState.id !== el.dataset.itemId) return;
-      const dx = Math.abs(e.clientX - dragState.startX);
-      const dy = Math.abs(e.clientY - dragState.startY);
-      if (dx > 3 || dy > 3) dragState.moved = true;
+      if (blueprintLocked || !dragState || dragState.id !== el.dataset.itemId) return;
+      const dist = Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY);
+      if (!dragState.moved) {
+        if (dist < DRAG_THRESHOLD_PX) return;
+        dragState.moved = true;
+        el.classList.add('dragging');
+      }
 
       const item = state.items.find((it) => it.id === dragState.id);
       if (!item) return;
@@ -1703,14 +1826,42 @@ function bindBlueprintDragEvents() {
         `${item.name}: ${describeItemLocationShort(item)}`;
     });
 
+    el.addEventListener('pointercancel', () => {
+      if (!dragState || dragState.id !== el.dataset.itemId) return;
+      const item = state.items.find((it) => it.id === dragState.id);
+      if (item && dragState.moved && dragState.startPos) {
+        item.surface = dragState.startPos.surface;
+        item.xCm = dragState.startPos.xCm;
+        item.yCm = dragState.startPos.yCm;
+        const { sx, sy } = itemToStageCoords(item);
+        el.style.left = `${((sx / STAGE_WIDTH_CM) * 100).toFixed(2)}%`;
+        el.style.top = `${((sy / STAGE_DEPTH_CM) * 100).toFixed(2)}%`;
+        el.classList.toggle('on-floor', isFloorSurface(item.surface));
+      }
+      el.classList.remove('dragging');
+      dragState = null;
+    });
+
     el.addEventListener('pointerup', () => {
       if (!dragState || dragState.id !== el.dataset.itemId) return;
       el.classList.remove('dragging');
       const wasMoved = dragState.moved;
       const id = dragState.id;
+      const startPos = dragState.startPos;
       dragState = null;
 
       if (wasMoved) {
+        const item = state.items.find((it) => it.id === id);
+        if (item && startPos) {
+          lastMoveUndo = {
+            id: item.id,
+            name: item.name,
+            surface: startPos.surface,
+            xCm: startPos.xCm,
+            yCm: startPos.yCm
+          };
+          applyBlueprintLockUI();
+        }
         saveState(true);
         renderElementsList();
         renderBlueprintItems();
@@ -2890,6 +3041,7 @@ async function bootstrapApp() {
     state.activeRenderId = latestOfficial ? latestOfficial.id : 'base';
   }
 
+  applyBlueprintLockUI();
   renderAll();
   pullCloudHistory(true);
   initCloudStream();
