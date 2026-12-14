@@ -837,39 +837,147 @@ function setSyncBadge(status, text) {
 function compactItemForCloud(it) {
   const surf = normalizeSurface(it.surface);
   const out = {
-    id: it.id,
-    name: it.name,
-    icon: it.icon || '🍬',
-    xCm: it.xCm,
-    yCm: it.yCm,
-    widthCm: it.widthCm,
-    depthCm: it.depthCm,
-    heightLevel: it.heightLevel || 'medio'
+    i: it.id,
+    n: it.name,
+    ic: it.icon || '🍬',
+    x: it.xCm,
+    y: it.yCm,
+    w: it.widthCm,
+    dp: it.depthCm,
+    h: it.heightLevel || 'medio'
   };
-  if (surf !== 'table') out.surface = surf;
-  if (it.description) out.description = it.description;
-  if (it.qty && it.qty !== 1) out.qty = it.qty;
-  if (it.price) out.price = it.price;
-  if (it.link) out.link = it.link;
-  if (it.bought) out.bought = true;
-  if (it.luciaVote) out.luciaVote = it.luciaVote;
-  if (it.luciaNote) out.luciaNote = it.luciaNote;
+  if (surf !== 'table') out.s = surf;
+  if (it.description) out.d = it.description;
+  if (it.qty && it.qty !== 1) out.q = it.qty;
+  if (it.price) out.p = it.price;
+  if (it.link) out.l = it.link;
+  if (it.bought) out.b = 1;
+  if (it.luciaVote) out.lv = it.luciaVote;
+  if (it.luciaNote) out.ln = it.luciaNote;
   return out;
+}
+
+function expandCloudItem(raw) {
+  if (!raw || typeof raw !== 'object') return normalizeItem({});
+  if ('name' in raw || 'xCm' in raw) return normalizeItem(raw);
+  return normalizeItem({
+    id: raw.i,
+    name: raw.n,
+    description: raw.d || '',
+    icon: raw.ic || '🍬',
+    surface: raw.s || 'table',
+    xCm: raw.x,
+    yCm: raw.y,
+    widthCm: raw.w,
+    depthCm: raw.dp,
+    heightLevel: raw.h || 'medio',
+    qty: raw.q ?? 1,
+    price: raw.p ?? 0,
+    link: raw.l || '',
+    bought: Boolean(raw.b),
+    luciaVote: raw.lv || '',
+    luciaNote: raw.ln || ''
+  });
+}
+
+function bytesToBase64(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function base64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function deflateStringToBase64(str) {
+  if (typeof CompressionStream === 'undefined') return null;
+  try {
+    const cs = new CompressionStream('deflate-raw');
+    const writer = cs.writable.getWriter();
+    writer.write(new TextEncoder().encode(str));
+    writer.close();
+    const buf = await new Response(cs.readable).arrayBuffer();
+    return bytesToBase64(new Uint8Array(buf));
+  } catch (_) {
+    return null;
+  }
+}
+
+async function inflateBase64ToString(b64) {
+  if (typeof DecompressionStream === 'undefined') return null;
+  try {
+    const ds = new DecompressionStream('deflate-raw');
+    const writer = ds.writable.getWriter();
+    writer.write(base64ToBytes(b64));
+    writer.close();
+    const buf = await new Response(ds.readable).arrayBuffer();
+    return new TextDecoder().decode(buf);
+  } catch (_) {
+    return null;
+  }
 }
 
 function buildCloudPayload() {
   return {
-    v: 3,
+    v: 4,
     ts: state.updatedTs || Date.now(),
     by: state.activeRole || 'Tamara',
-    baseOwned: state.baseOwned,
-    items: state.items.map(compactItemForCloud),
-    notes: state.notes.slice(-40)
+    bo: state.baseOwned,
+    it: state.items.map(compactItemForCloud),
+    nt: state.notes.slice(-40)
   };
 }
 
+async function encodeCloudPayloadForWire() {
+  const payload = buildCloudPayload();
+  const plainStr = JSON.stringify(payload);
+  // Si supera 3.400 bytes, comprimir en deflate-raw para permanecer siempre inline (<4 KB en ntfy)
+  if (plainStr.length > 3400) {
+    const b64 = await deflateStringToBase64(plainStr);
+    if (b64) {
+      const wrapped = JSON.stringify({ v: 4, z: 1, ts: payload.ts, by: payload.by, b64 });
+      if (wrapped.length < plainStr.length) return wrapped;
+    }
+  }
+  return plainStr;
+}
+
+async function decodeCloudPayload(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  if (raw.v === 4 && raw.z === 1 && raw.b64) {
+    const inflated = await inflateBase64ToString(raw.b64);
+    if (!inflated) return null;
+    raw = JSON.parse(inflated);
+  }
+  if (raw.v === 4) {
+    return {
+      v: 4,
+      ts: Number(raw.ts || 0),
+      by: raw.by || 'Tamara',
+      baseOwned: raw.bo || {},
+      items: Array.isArray(raw.it) ? raw.it.map(expandCloudItem) : [],
+      notes: Array.isArray(raw.nt) ? raw.nt : []
+    };
+  }
+  if (raw.v === 3) {
+    return {
+      v: 3,
+      ts: Number(raw.ts || 0),
+      by: raw.by || 'Tamara',
+      baseOwned: raw.baseOwned || {},
+      items: Array.isArray(raw.items) ? raw.items.map(normalizeItem) : [],
+      notes: Array.isArray(raw.notes) ? raw.notes : []
+    };
+  }
+  return null;
+}
+
 function mergeIncomingCloud(cloud) {
-  if (!cloud || cloud.v !== 3) return false;
+  if (!cloud || (cloud.v !== 3 && cloud.v !== 4)) return false;
   const incomingTs = Number(cloud.ts || 0);
   const localTs = Number(state.updatedTs || 0);
   if (incomingTs <= localTs) return false;
@@ -885,37 +993,45 @@ function mergeIncomingCloud(cloud) {
   return true;
 }
 
+async function pushCloudNow(silent = true) {
+  try {
+    setSyncBadge('syncing', 'Guardando...');
+    const bodyStr = await encodeCloudPayloadForWire();
+    lastPushedSig = bodyStr;
+    await fetch(NTFY_URL, {
+      method: 'POST',
+      mode: 'cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: bodyStr
+    });
+    setSyncBadge('ok', 'En vivo');
+    if (!silent) showToast(`☁️ Guardado en la nube (${state.items.length} elementos)`);
+    return true;
+  } catch (_) {
+    setSyncBadge('offline', 'Guardado local');
+    return false;
+  }
+}
+
 function scheduleCloudPush() {
   setSyncBadge('syncing', 'Guardando...');
   if (cloudPushTimer) clearTimeout(cloudPushTimer);
-  cloudPushTimer = setTimeout(async () => {
-    try {
-      const bodyStr = JSON.stringify(buildCloudPayload());
-      lastPushedSig = bodyStr;
-      await fetch(NTFY_URL, {
-        method: 'POST',
-        mode: 'cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: bodyStr
-      });
-      setSyncBadge('ok', 'En vivo');
-    } catch (_) {
-      setSyncBadge('offline', 'Guardado local');
-    }
+  cloudPushTimer = setTimeout(() => {
+    pushCloudNow(true);
   }, 450);
 }
 
 async function extractCloudPayloadFromNtfyEvent(evt) {
   if (!evt || evt.event !== 'message') return null;
+  let raw = null;
   if (evt.attachment && evt.attachment.url) {
     const attRes = await fetch(evt.attachment.url, { cache: 'no-store' });
     if (!attRes.ok) return null;
-    return await attRes.json();
+    raw = await attRes.json();
+  } else if (evt.message && evt.message.trim().startsWith('{')) {
+    raw = JSON.parse(evt.message);
   }
-  if (evt.message && evt.message.trim().startsWith('{')) {
-    return JSON.parse(evt.message);
-  }
-  return null;
+  return raw ? await decodeCloudPayload(raw) : null;
 }
 
 async function pullCloudHistory(silent = true) {
@@ -935,20 +1051,32 @@ async function pullCloudHistory(silent = true) {
       events.sort((a, b) => (b.time || 0) - (a.time || 0));
 
       let changed = false;
+      let latestCloudTs = 0;
       for (const evt of events) {
         try {
           const parsed = await extractCloudPayloadFromNtfyEvent(evt);
-          if (parsed && parsed.v === 3) {
+          if (parsed && parsed.ts) {
+            latestCloudTs = parsed.ts;
             if (mergeIncomingCloud(parsed)) changed = true;
             break;
           }
         } catch (_) {}
       }
+
+      // Auto-recuperación: si este móvil tiene cambios más recientes que lo disponible en la nube
+      // (por ejemplo tras caducar un adjunto antiguo), los reenvía automáticamente en formato comprimido inline
+      const localTs = Number(state.updatedTs || 0);
+      if (!changed && localTs > latestCloudTs && state.items.length > 0 && localTs > Number(DEFAULT_STATE.updatedTs || 0)) {
+        await pushCloudNow(silent);
+        return;
+      }
+
       if (changed) {
         renderAll();
         if (!silent) showToast(`Sincronizado con lo último de ${state.lastAuthor}`);
       } else if (!silent) {
-        showToast('Ya tienes la última versión sincronizada');
+        await pushCloudNow(false);
+        return;
       }
       setSyncBadge('ok', 'En vivo');
     }
@@ -1204,7 +1332,7 @@ function triggerQuickRenderUpload() {
   }
 }
 
-async function compressImageFile(file, maxWidth = 1440, quality = 0.86) {
+async function compressImageFile(file, maxWidth = 2048, quality = 0.94) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
@@ -1302,9 +1430,115 @@ async function downloadImageUrl(url, filename) {
 
 async function downloadActiveStageImage() {
   const meta = getActiveRenderMeta();
-  const safeName = meta.isBase ? 'mesa-base-220x100.jpg' : `mesa-comunion-lucia-${meta.id}.jpg`;
+  const safeName = meta.isBase ? 'mesa-base-220x100-HD.jpg' : `mesa-comunion-lucia-${meta.id}-HD.jpg`;
   await downloadImageUrl(getRenderSrc(meta.id), safeName);
-  showToast('Foto descargada');
+  showToast('⬇️ Imagen original HD descargada sin compresión');
+}
+
+async function shareActiveStageImageHD() {
+  const meta = getActiveRenderMeta();
+  const src = getRenderSrc(meta.id);
+  const safeName = meta.isBase ? 'mesa-base-comunion-lucia-HD.jpg' : `mesa-comunion-lucia-${meta.id}-HD.jpg`;
+  const btn = document.getElementById('btnShareImageHD');
+  const prevLabel = btn ? btn.textContent : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳ Preparando HD...';
+  }
+
+  try {
+    const resp = await fetch(src, { cache: 'no-store' });
+    const blob = await resp.blob();
+    const mimeType = blob.type || 'image/jpeg';
+    const file = new File([blob], safeName, { type: mimeType });
+
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        title: `Mesa Comunión de Lucía · ${meta.label}`,
+        text: `✨ Así va quedando la Mesa de Comunión de Lucía (${meta.label}) en calidad original HD`
+      });
+      showToast('✅ Imagen HD lista para compartir');
+      return;
+    }
+
+    // Fallback en ordenador o navegadores sin Web Share de archivos: abrir modal HD
+    openShareHdModal(meta, src, blob.size);
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    openShareHdModal(meta, src, 0);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = prevLabel || '📤 Compartir imagen HD';
+    }
+  }
+}
+
+function openShareHdModal(meta, src, byteSize = 0) {
+  const modal = document.getElementById('shareHdModal');
+  const img = document.getElementById('shareHdPreviewImg');
+  const metaText = document.getElementById('shareHdMetaText');
+  const urlBtn = document.getElementById('btnCopyHdDirectUrl');
+  if (!modal || !img) return;
+
+  img.src = src;
+  const kbText = byteSize ? ` · ${Math.round(byteSize / 1024)} KB` : '';
+  metaText.textContent = `${meta.label} · Calidad original sin compresión${kbText}`;
+  img.onload = () => {
+    if (img.naturalWidth && img.naturalHeight) {
+      metaText.textContent = `${meta.label} · ${img.naturalWidth} × ${img.naturalHeight} px (HD original${kbText})`;
+    }
+  };
+
+  if (urlBtn) {
+    urlBtn.classList.toggle('hidden', src.startsWith('data:'));
+  }
+  modal.classList.remove('hidden');
+}
+
+function closeShareHdModal() {
+  const modal = document.getElementById('shareHdModal');
+  if (modal) modal.classList.add('hidden');
+}
+
+async function copyActiveStageImageToClipboard() {
+  const meta = getActiveRenderMeta();
+  const src = getRenderSrc(meta.id);
+  try {
+    if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+      throw new Error('ClipboardItem no soportado');
+    }
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = reject;
+      img.src = src;
+    });
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    canvas.getContext('2d').drawImage(img, 0, 0);
+    const pngBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+    showToast('📋 ¡Imagen HD copiada sin pérdida! Ya puedes pegarla (Ctrl+V) en WhatsApp Web.', 4500);
+  } catch (_) {
+    await downloadActiveStageImage();
+    showToast('Tu navegador no permite copiar imágenes al portapapeles; se ha descargado el archivo HD original.', 4500);
+  }
+}
+
+async function copyActiveStageDirectUrl() {
+  const meta = getActiveRenderMeta();
+  const src = getRenderSrc(meta.id);
+  if (src.startsWith('data:')) {
+    showToast('Esta imagen es local de este dispositivo; usa «Descargar original HD».');
+    return;
+  }
+  const absUrl = new URL(src, window.location.href).href;
+  await copyTextSafe(absUrl);
+  showToast('🔗 Enlace directo a la imagen HD copiado al portapapeles');
 }
 
 function shareCurrentProgressWhatsApp() {
