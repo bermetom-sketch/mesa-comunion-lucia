@@ -64,8 +64,17 @@ const OFFICIAL_RENDERS = [
     src: 'assets/mesa-recreacion-v6.jpg',
     label: 'Recreación 6 (16 elem. + Suelo)',
     subtitle: '+ Candelabros dorados, caballete «Comunión de Lucía» y paquetes Correo Búho con Sombrero',
-    createdAt: '13/12 · Oficial',
+    createdAt: '13/12 · v6',
     itemCount: 16,
+    isOfficial: true
+  },
+  {
+    id: 'official_v7',
+    src: 'assets/mesa-recreacion-v7.jpg',
+    label: 'Recreación 7 (17 elem.)',
+    subtitle: '+ Cesta de mimbre con eucalipto, helechos y peluche de Mandrágora en suelo izq.',
+    createdAt: '14/12 · Oficial',
+    itemCount: 17,
     isOfficial: true
   }
 ];
@@ -288,7 +297,7 @@ const PhotoStore = (() => {
 
 const DEFAULT_STATE = {
   v: 3,
-  updatedTs: 1797175774089,
+  updatedTs: 1797254879908,
   lastAuthor: 'Tamara',
   activeRole: 'Tamara',
   activeTab: 'designer',
@@ -442,6 +451,15 @@ const DEFAULT_STATE = {
       icon: '🎁',
       surface: 'floor-right',
       xCm: 44, yCm: 82, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797254848868_55',
+      name: 'Cesta con mandragora',
+      description: 'Cesta de mimbre llena de plantas ( eucalipto helechos..) y en medio encima de las plantas un peluche de mandragora',
+      icon: '🪴',
+      surface: 'floor-left',
+      xCm: 55, yCm: 108, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     }
   ],
