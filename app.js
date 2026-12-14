@@ -73,6 +73,15 @@ const OFFICIAL_RENDERS = [
     src: 'assets/mesa-recreacion-v7.jpg',
     label: 'Recreación 7 (17 elem.)',
     subtitle: '+ Cesta de mimbre con eucalipto, helechos y peluche de Mandrágora en suelo izq.',
+    createdAt: '14/12 · v7',
+    itemCount: 17,
+    isOfficial: true
+  },
+  {
+    id: 'official_v8',
+    src: 'assets/mesa-recreacion-v8.jpg',
+    label: 'Recreación 8 (Suelo der.)',
+    subtitle: 'Cesta de Mandrágora movida al suelo derecho junto a paquetes Correo Búho y caballete',
     createdAt: '14/12 · Oficial',
     itemCount: 17,
     isOfficial: true
@@ -297,7 +306,7 @@ const PhotoStore = (() => {
 
 const DEFAULT_STATE = {
   v: 3,
-  updatedTs: 1797254879908,
+  updatedTs: 1797274076814,
   lastAuthor: 'Tamara',
   activeRole: 'Tamara',
   activeTab: 'designer',
@@ -441,7 +450,7 @@ const DEFAULT_STATE = {
       description: 'Caballete madera clara. En el cuadro que ponga " comunión de Lucía " y una imagen de harry potter versión dibujo animado.',
       icon: '🪧',
       surface: 'floor-right',
-      xCm: 31, yCm: 46, widthCm: 30, depthCm: 25, heightLevel: 'alto', qty: 1, price: 0,
+      xCm: 33, yCm: 54, widthCm: 30, depthCm: 25, heightLevel: 'alto', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
     {
@@ -450,7 +459,7 @@ const DEFAULT_STATE = {
       description: 'Un par de paquetes grandes envueltos como la mensajería de búhos de harry potter. Sobre los paquetes una bufanda de griffindor cayendo en cascada y sobre ella el sombrero seleccionador.',
       icon: '🎁',
       surface: 'floor-right',
-      xCm: 44, yCm: 82, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      xCm: 55, yCm: 85, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     },
     {
@@ -458,8 +467,8 @@ const DEFAULT_STATE = {
       name: 'Cesta con mandragora',
       description: 'Cesta de mimbre llena de plantas ( eucalipto helechos..) y en medio encima de las plantas un peluche de mandragora',
       icon: '🪴',
-      surface: 'floor-left',
-      xCm: 55, yCm: 108, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      surface: 'floor-right',
+      xCm: 22, yCm: 115, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     }
   ],
