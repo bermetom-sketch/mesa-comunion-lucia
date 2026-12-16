@@ -91,8 +91,17 @@ const OFFICIAL_RENDERS = [
     src: 'assets/mesa-recreacion-v9.jpg',
     label: 'Recreación 9 (Columna der.)',
     subtitle: 'Caballete detrás, cajas Correo Búho en medio y cesta de Mandrágora delante · Mantel libre',
-    createdAt: '14/12 · Oficial',
+    createdAt: '14/12 · v9',
     itemCount: 17,
+    isOfficial: true
+  },
+  {
+    id: 'official_v10',
+    src: 'assets/mesa-recreacion-v10.jpg',
+    label: 'Recreación 10 (19 elem.)',
+    subtitle: '+ Cajas de madera en suelo izq. con palomitas (pegatinas anime HP), patatas y gusanitos',
+    createdAt: '16/12 · Oficial',
+    itemCount: 19,
     isOfficial: true
   }
 ];
@@ -315,7 +324,7 @@ const PhotoStore = (() => {
 
 const DEFAULT_STATE = {
   v: 3,
-  updatedTs: 1797274609016,
+  updatedTs: 1797422820037,
   lastAuthor: 'Tamara',
   activeRole: 'Tamara',
   activeTab: 'designer',
@@ -323,7 +332,7 @@ const DEFAULT_STATE = {
   baseOwned: {
     'base-mantel': false,
     'base-camino': false,
-    'base-arco': false,
+    'base-arco': true,
     'base-anden934': false
   },
   items: [
@@ -397,7 +406,7 @@ const DEFAULT_STATE = {
       icon: '📚',
       surface: 'table',
       xCm: 22, yCm: 79, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
-      link: '', bought: false, luciaVote: '', luciaNote: ''
+      link: '', bought: true, luciaVote: '', luciaNote: ''
     },
     {
       id: 'item_1797111003662_288',
@@ -469,7 +478,7 @@ const DEFAULT_STATE = {
       icon: '🎁',
       surface: 'floor-right',
       xCm: 37, yCm: 87, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
-      link: '', bought: false, luciaVote: '', luciaNote: ''
+      link: '', bought: true, luciaVote: '', luciaNote: ''
     },
     {
       id: 'item_1797254848868_55',
@@ -478,6 +487,24 @@ const DEFAULT_STATE = {
       icon: '🪴',
       surface: 'floor-right',
       xCm: 35, yCm: 121, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797422674740_232',
+      name: 'Cajas madera',
+      description: 'Caja de madera con bolsitas transparentes llenas de palomitas y con una pegatina de harry potter cada una en formato anime.',
+      icon: '🎁',
+      surface: 'floor-left',
+      xCm: 44, yCm: 132, widthCm: 30, depthCm: 25, heightLevel: 'medio', qty: 1, price: 0,
+      link: '', bought: false, luciaVote: '', luciaNote: ''
+    },
+    {
+      id: 'item_1797422820037_322',
+      name: 'Cajas madera ×2',
+      description: 'Caja de madera del reves y encima otra caja de madera de lado, como si fuera un expositor con bolsitas transparentes llenas de patatas y gusanitos.',
+      icon: '🎁',
+      surface: 'floor-left',
+      xCm: 44, yCm: 82, widthCm: 30, depthCm: 25, heightLevel: 'alto', qty: 1, price: 0,
       link: '', bought: false, luciaVote: '', luciaNote: ''
     }
   ],
