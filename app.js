@@ -107,8 +107,17 @@ const OFFICIAL_RENDERS = [
   {
     id: 'official_v11',
     src: 'assets/mesa-recreacion-v11.jpg',
-    label: 'Recreación 11 (5 Banderas)',
-    subtitle: '+ 5 banderas de Harry Potter (Gryffindor, Hufflepuff, Hogwarts, Ravenclaw y Slytherin) en el frontal',
+    label: 'Recreación 11 (Banderas grandes)',
+    subtitle: '+ 5 banderas grandes de Harry Potter rectas en el frontal',
+    createdAt: '16/12 · v11',
+    itemCount: 19,
+    isOfficial: true
+  },
+  {
+    id: 'official_v12',
+    src: 'assets/mesa-recreacion-v12.jpg',
+    label: 'Recreación 12 (Guirnalda curva)',
+    subtitle: '5 banderas de Harry Potter más pequeñas colgadas en cuerda curva de punta a punta',
     createdAt: '16/12 · Oficial',
     itemCount: 19,
     isOfficial: true
@@ -156,9 +165,9 @@ const BASE_ITEMS = [
   {
     id: 'base-banderas',
     icon: '🚩',
-    name: '5 banderas de Harry Potter colgadas en el frontal de la mesa',
-    detail: 'Gryffindor, Hufflepuff, Hogwarts (centro), Ravenclaw y Slytherin de punta a punta',
-    search: '5 banderas harry potter hogwarts gryffindor hufflepuff ravenclaw slytherin decoracion'
+    name: '5 banderas de Harry Potter en guirnalda curva (frontal)',
+    detail: 'Tamaño compacto en cuerda curva de punta a punta: Gryffindor, Hufflepuff, Hogwarts, Ravenclaw y Slytherin',
+    search: 'guirnalda 5 banderas harry potter hogwarts gryffindor hufflepuff ravenclaw slytherin'
   }
 ];
 
@@ -2072,25 +2081,31 @@ function renderFrontElevationSvg() {
     <polygon points="${tableLeft + tableWidthPx},${tableTopY + 4} ${tableLeft + tableWidthPx + 8},${tableTopY + 72} ${tableLeft + tableWidthPx},${tableTopY + 75}" fill="#d8b253" />
     <rect x="${tableLeft + 4}" y="${tableTopY + 3}" width="${tableWidthPx - 8}" height="5" fill="#e6c873" opacity="0.9" />
 
-    <!-- 5 Banderas de Harry Potter colgadas de punta a punta en el frontal -->
+    <!-- 5 Banderas pequeñas de Harry Potter colgadas en cuerda curva de punta a punta -->
+    <path d="M ${(tableLeft + 10).toFixed(1)} ${tableTopY + 11} Q ${archCenterX.toFixed(1)} ${tableTopY + 76} ${(tableLeft + tableWidthPx - 10).toFixed(1)} ${tableTopY + 11}" fill="none" stroke="#e4cfa0" stroke-width="2" stroke-linecap="round" opacity="0.92" />
     ${[
-      { label: 'GRYFFINDOR', short: '🦁', bg: '#8c1a24', border: '#e3bd57', text: '#f8e6a2' },
-      { label: 'HUFFLEPUFF', short: '🦡', bg: '#d9a528', border: '#1d1916', text: '#1d1916' },
-      { label: 'HOGWARTS', short: '🛡️', bg: '#1d1b1e', border: '#e3bd57', text: '#f6df90' },
-      { label: 'RAVENCLAW', short: '🦅', bg: '#1d4078', border: '#c9d2de', text: '#eef3f9' },
-      { label: 'SLYTHERIN', short: '🐍', bg: '#1c5a37', border: '#c9d2de', text: '#eaf5ee' }
-    ].map((b, i) => {
-      const slotW = tableWidthPx / 5;
-      const bw = 82;
-      const bx = tableLeft + i * slotW + (slotW - bw) / 2;
-      const by = tableTopY + 13;
-      const bh = 114;
-      const notchY = by + bh - 16;
+      { label: 'G', short: '🦁', bg: '#8c1a24', border: '#e3bd57', text: '#f8e6a2', t: 0.16, rot: 14 },
+      { label: 'H', short: '🦡', bg: '#d9a528', border: '#1d1916', text: '#1d1916', t: 0.33, rot: 7 },
+      { label: 'HP', short: '🛡️', bg: '#1d1b1e', border: '#e3bd57', text: '#f6df90', t: 0.50, rot: 0 },
+      { label: 'R', short: '🦅', bg: '#1d4078', border: '#c9d2de', text: '#eef3f9', t: 0.67, rot: -7 },
+      { label: 'S', short: '🐍', bg: '#1c5a37', border: '#c9d2de', text: '#eaf5ee', t: 0.84, rot: -14 }
+    ].map((b) => {
+      const p0x = tableLeft + 10;
+      const p0y = tableTopY + 11;
+      const p1x = archCenterX;
+      const p1y = tableTopY + 76;
+      const p2x = tableLeft + tableWidthPx - 10;
+      const p2y = tableTopY + 11;
+      const u = 1 - b.t;
+      const cx = u * u * p0x + 2 * u * b.t * p1x + b.t * b.t * p2x;
+      const cy = u * u * p0y + 2 * u * b.t * p1y + b.t * b.t * p2y;
+      const bw = 42;
+      const bh = 56;
+      const notchY = bh - 10;
       return `
-        <g>
-          <polygon points="${bx.toFixed(1)},${by} ${(bx + bw).toFixed(1)},${by} ${(bx + bw).toFixed(1)},${by + bh} ${(bx + bw / 2).toFixed(1)},${notchY} ${bx.toFixed(1)},${by + bh}" fill="${b.bg}" stroke="${b.border}" stroke-width="2" />
-          <text x="${(bx + bw / 2).toFixed(1)}" y="${by + 20}" text-anchor="middle" font-size="8.2" font-weight="800" fill="${b.text}" font-family="Plus Jakarta Sans, sans-serif">${b.label}</text>
-          <text x="${(bx + bw / 2).toFixed(1)}" y="${by + 58}" text-anchor="middle" font-size="22">${b.short}</text>
+        <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${b.rot})">
+          <polygon points="${(-bw / 2).toFixed(1)},0 ${(bw / 2).toFixed(1)},0 ${(bw / 2).toFixed(1)},${bh} 0,${notchY} ${(-bw / 2).toFixed(1)},${bh}" fill="${b.bg}" stroke="${b.border}" stroke-width="1.6" />
+          <text x="0" y="32" text-anchor="middle" font-size="16">${b.short}</text>
         </g>
       `;
     }).join('')}
@@ -2795,7 +2810,7 @@ function buildGeminiMasterPrompt() {
 
   if (state.items.length === 0) {
     return (
-      `Edita la fotografía adjunta de nuestra mesa base de comunión (2,20 × 1,00 m, mantel de terciopelo rojo con las 5 banderas de Harry Potter —Gryffindor, Hufflepuff, Hogwarts, Ravenclaw y Slytherin— colgadas de punta a punta en el frontal, camino dorado longitudinal, arco de globos negro/rojo/dorado/perla anclado centrado con fondo de ladrillos y logo Andén 9 ¾ colgado del interior del arco).\n\n` +
+      `Edita la fotografía adjunta de nuestra mesa base de comunión (2,20 × 1,00 m, mantel de terciopelo rojo con una guirnalda curva de punta a punta con las 5 banderas pequeñas de Harry Potter —Gryffindor, Hufflepuff, Hogwarts, Ravenclaw y Slytherin— colgadas de una cuerda fina, camino dorado longitudinal, arco de globos negro/rojo/dorado/perla anclado centrado con fondo de ladrillos y logo Andén 9 ¾ colgado del interior del arco).\n\n` +
       `[Añade primero 1 o más elementos en el plano (sobre la mesa o en el suelo alrededor) para que aquí aparezca la lista exacta con cada posición.]`
     );
   }
@@ -2830,8 +2845,8 @@ function buildGeminiMasterPrompt() {
   }
 
   const opening = startInfo.isBase
-    ? `Edita la fotografía adjunta de esta mesa de comunión añadiendo la decoración sobre la mesa y en el suelo alrededor. ES FUNDAMENTAL conservar exactamente la misma mesa rectangular de 2,20 × 1,00 m, el mantel de terciopelo rojo, el camino de mesa longitudinal dorado, colgar de punta a punta en el frontal del mantel las 5 banderas de Harry Potter (Gryffindor, Hufflepuff, Hogwarts en el centro, Ravenclaw y Slytherin), mantener el arco de globos negro/rojo/dorado/blanco perla anclado a la mesa centrado (sin tocar el suelo y sin llegar a las puntas) y colgar en el interior del arco un fondo de ladrillos estilo Harry Potter con el logo circular «9 ¾» centrado.`
-    : `Edita la fotografía adjunta manteniendo intactos la mesa base (2,20 × 1,00 m, mantel terciopelo rojo con las 5 banderas de Harry Potter colgadas de punta a punta en el frontal, camino dorado longitudinal, arco de globos anclado centrado con el fondo de ladrillos y el logo circular «9 ¾») y el salón, actualizando los elementos sobre la mesa y el suelo para que coincidan con esta distribución exacta:`;
+    ? `Edita la fotografía adjunta de esta mesa de comunión añadiendo la decoración sobre la mesa y en el suelo alrededor. ES FUNDAMENTAL conservar exactamente la misma mesa rectangular de 2,20 × 1,00 m, el mantel de terciopelo rojo, el camino de mesa longitudinal dorado, colgar en el frontal del mantel una cuerda fina con efecto curvo de punta a punta con las 5 banderas pequeñas de Harry Potter (Gryffindor, Hufflepuff, Hogwarts en el centro, Ravenclaw y Slytherin), mantener el arco de globos negro/rojo/dorado/blanco perla anclado a la mesa centrado (sin tocar el suelo y sin llegar a las puntas) y colgar en el interior del arco un fondo de ladrillos estilo Harry Potter con el logo circular «9 ¾» centrado.`
+    : `Edita la fotografía adjunta manteniendo intactos la mesa base (2,20 × 1,00 m, mantel terciopelo rojo con la guirnalda en cuerda curva de las 5 banderas pequeñas de Harry Potter en el frontal, camino dorado longitudinal, arco de globos anclado centrado con el fondo de ladrillos y el logo circular «9 ¾») y el salón, actualizando los elementos sobre la mesa y el suelo para que coincidan con esta distribución exacta:`;
 
   return (
     `${opening}\n\n` +
