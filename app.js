@@ -100,6 +100,15 @@ const OFFICIAL_RENDERS = [
     src: 'assets/mesa-recreacion-v10.jpg',
     label: 'Recreación 10 (19 elem.)',
     subtitle: '+ Cajas de madera en suelo izq. con palomitas (pegatinas anime HP), patatas y gusanitos',
+    createdAt: '16/12 · v10',
+    itemCount: 19,
+    isOfficial: true
+  },
+  {
+    id: 'official_v11',
+    src: 'assets/mesa-recreacion-v11.jpg',
+    label: 'Recreación 11 (5 Banderas)',
+    subtitle: '+ 5 banderas de Harry Potter (Gryffindor, Hufflepuff, Hogwarts, Ravenclaw y Slytherin) en el frontal',
     createdAt: '16/12 · Oficial',
     itemCount: 19,
     isOfficial: true
@@ -143,6 +152,13 @@ const BASE_ITEMS = [
     name: 'Fondo de ladrillos con logo Andén 9 ¾ colgado del arco',
     detail: 'Tela o vinilo estilo película colgando del interior del arco centrado',
     search: 'fondo ladrillos anden 9 3/4 harry potter decoracion fiesta'
+  },
+  {
+    id: 'base-banderas',
+    icon: '🚩',
+    name: '5 banderas de Harry Potter colgadas en el frontal de la mesa',
+    detail: 'Gryffindor, Hufflepuff, Hogwarts (centro), Ravenclaw y Slytherin de punta a punta',
+    search: '5 banderas harry potter hogwarts gryffindor hufflepuff ravenclaw slytherin decoracion'
   }
 ];
 
@@ -333,7 +349,8 @@ const DEFAULT_STATE = {
     'base-mantel': false,
     'base-camino': false,
     'base-arco': true,
-    'base-anden934': false
+    'base-anden934': false,
+    'base-banderas': false
   },
   items: [
     {
@@ -2055,6 +2072,29 @@ function renderFrontElevationSvg() {
     <polygon points="${tableLeft + tableWidthPx},${tableTopY + 4} ${tableLeft + tableWidthPx + 8},${tableTopY + 72} ${tableLeft + tableWidthPx},${tableTopY + 75}" fill="#d8b253" />
     <rect x="${tableLeft + 4}" y="${tableTopY + 3}" width="${tableWidthPx - 8}" height="5" fill="#e6c873" opacity="0.9" />
 
+    <!-- 5 Banderas de Harry Potter colgadas de punta a punta en el frontal -->
+    ${[
+      { label: 'GRYFFINDOR', short: '🦁', bg: '#8c1a24', border: '#e3bd57', text: '#f8e6a2' },
+      { label: 'HUFFLEPUFF', short: '🦡', bg: '#d9a528', border: '#1d1916', text: '#1d1916' },
+      { label: 'HOGWARTS', short: '🛡️', bg: '#1d1b1e', border: '#e3bd57', text: '#f6df90' },
+      { label: 'RAVENCLAW', short: '🦅', bg: '#1d4078', border: '#c9d2de', text: '#eef3f9' },
+      { label: 'SLYTHERIN', short: '🐍', bg: '#1c5a37', border: '#c9d2de', text: '#eaf5ee' }
+    ].map((b, i) => {
+      const slotW = tableWidthPx / 5;
+      const bw = 82;
+      const bx = tableLeft + i * slotW + (slotW - bw) / 2;
+      const by = tableTopY + 13;
+      const bh = 114;
+      const notchY = by + bh - 16;
+      return `
+        <g>
+          <polygon points="${bx.toFixed(1)},${by} ${(bx + bw).toFixed(1)},${by} ${(bx + bw).toFixed(1)},${by + bh} ${(bx + bw / 2).toFixed(1)},${notchY} ${bx.toFixed(1)},${by + bh}" fill="${b.bg}" stroke="${b.border}" stroke-width="2" />
+          <text x="${(bx + bw / 2).toFixed(1)}" y="${by + 20}" text-anchor="middle" font-size="8.2" font-weight="800" fill="${b.text}" font-family="Plus Jakarta Sans, sans-serif">${b.label}</text>
+          <text x="${(bx + bw / 2).toFixed(1)}" y="${by + 58}" text-anchor="middle" font-size="22">${b.short}</text>
+        </g>
+      `;
+    }).join('')}
+
     <!-- Elementos sobre la mesa -->
     ${tableItemsSvg}
     <!-- Elementos sobre el suelo (izquierda, derecha y delante) -->
@@ -2062,7 +2102,7 @@ function renderFrontElevationSvg() {
 
     <!-- Cotas reales -->
     <text x="70" y="470" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b3d1e" font-family="Plus Jakarta Sans, sans-serif">🪵 Suelo izq.</text>
-    <text x="${archCenterX}" y="470" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3a2f28" font-family="Plus Jakarta Sans, sans-serif">Mesa 2,20 m + Suelo delante · Fondo ladrillos 9 ¾</text>
+    <text x="${archCenterX}" y="470" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3a2f28" font-family="Plus Jakarta Sans, sans-serif">Mesa 2,20 m · 5 banderas Hogwarts · Fondo ladrillos 9 ¾</text>
     <text x="810" y="470" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b3d1e" font-family="Plus Jakarta Sans, sans-serif">🪵 Suelo der.</text>
   `;
 }
@@ -2755,7 +2795,7 @@ function buildGeminiMasterPrompt() {
 
   if (state.items.length === 0) {
     return (
-      `Edita la fotografía adjunta de nuestra mesa base de comunión (2,20 × 1,00 m, mantel de terciopelo rojo, camino dorado longitudinal, arco de globos negro/rojo/dorado/perla anclado centrado con fondo de ladrillos y logo Andén 9 ¾ colgado del interior del arco).\n\n` +
+      `Edita la fotografía adjunta de nuestra mesa base de comunión (2,20 × 1,00 m, mantel de terciopelo rojo con las 5 banderas de Harry Potter —Gryffindor, Hufflepuff, Hogwarts, Ravenclaw y Slytherin— colgadas de punta a punta en el frontal, camino dorado longitudinal, arco de globos negro/rojo/dorado/perla anclado centrado con fondo de ladrillos y logo Andén 9 ¾ colgado del interior del arco).\n\n` +
       `[Añade primero 1 o más elementos en el plano (sobre la mesa o en el suelo alrededor) para que aquí aparezca la lista exacta con cada posición.]`
     );
   }
@@ -2790,8 +2830,8 @@ function buildGeminiMasterPrompt() {
   }
 
   const opening = startInfo.isBase
-    ? `Edita la fotografía adjunta de esta mesa de comunión añadiendo la decoración sobre la mesa y en el suelo alrededor. ES FUNDAMENTAL conservar exactamente la misma mesa rectangular de 2,20 × 1,00 m, el mantel de terciopelo rojo, el camino de mesa longitudinal dorado, el arco de globos negro/rojo/dorado/blanco perla anclado a la mesa centrado (sin tocar el suelo y sin llegar a las puntas) y colgar en el interior del arco un fondo de ladrillos estilo Harry Potter con el logo circular «9 ¾» centrado.`
-    : `Edita la fotografía adjunta manteniendo intactos la mesa base (2,20 × 1,00 m, mantel terciopelo rojo, camino dorado longitudinal, arco de globos anclado centrado con el fondo de ladrillos y el logo circular «9 ¾») y el salón, actualizando los elementos sobre la mesa y el suelo para que coincidan con esta distribución exacta:`;
+    ? `Edita la fotografía adjunta de esta mesa de comunión añadiendo la decoración sobre la mesa y en el suelo alrededor. ES FUNDAMENTAL conservar exactamente la misma mesa rectangular de 2,20 × 1,00 m, el mantel de terciopelo rojo, el camino de mesa longitudinal dorado, colgar de punta a punta en el frontal del mantel las 5 banderas de Harry Potter (Gryffindor, Hufflepuff, Hogwarts en el centro, Ravenclaw y Slytherin), mantener el arco de globos negro/rojo/dorado/blanco perla anclado a la mesa centrado (sin tocar el suelo y sin llegar a las puntas) y colgar en el interior del arco un fondo de ladrillos estilo Harry Potter con el logo circular «9 ¾» centrado.`
+    : `Edita la fotografía adjunta manteniendo intactos la mesa base (2,20 × 1,00 m, mantel terciopelo rojo con las 5 banderas de Harry Potter colgadas de punta a punta en el frontal, camino dorado longitudinal, arco de globos anclado centrado con el fondo de ladrillos y el logo circular «9 ¾») y el salón, actualizando los elementos sobre la mesa y el suelo para que coincidan con esta distribución exacta:`;
 
   return (
     `${opening}\n\n` +
